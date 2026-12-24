@@ -1,0 +1,72 @@
+# Implementation-review handoff.
+# Keep source, protocol, data, splits, candidates, predictions, tables,
+# figures, checkpoints, tests, findings, and the final audit.
+# Ignore only local/runtime junk and the duplicate baseline archive.
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Test / type / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Exact duplicate of extracted results/facebook/
+results/facebook.zip
+
+# Review evidence that must stay visible
+!analysis/final_audit/repro/*.log
+!analysis/phase2/tests/toy_ocn.pt
+!data/facebook_combined.txt.gz
+!data/lastfm_asia/**
+!link_prediction.ipynb
+!link_prediction.html
