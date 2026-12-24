@@ -1,0 +1,14 @@
+{
+  "algorithm": "networkx.louvain_communities",
+  "resolution": 1.0,
+  "threshold": 1e-07,
+  "seed": 328,
+  "n_communities": 1062,
+  "modularity": 0.8268882576714807,
+  "size_min": 1,
+  "size_max": 872,
+  "size_median": 1.0,
+  "n_singleton": 933,
+  "n_nodes": 7624,
+  "n_structure_edges": 16683
+}

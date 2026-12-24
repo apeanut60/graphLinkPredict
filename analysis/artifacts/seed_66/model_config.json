@@ -1,0 +1,19 @@
+{
+  "dataset": "Facebook Social Circles",
+  "data_sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+  "split_seed": 66,
+  "eval_seed": 10066,
+  "checkpoint_id": "refit_seed66_gaeEpoch34_dim48",
+  "refit_reason": "Original notebook did not save checkpoints; models were refit with the same split, seeds, and hyperparameters solely to score new candidate pairs.",
+  "dim": 48,
+  "epochs": 80,
+  "patience": 12,
+  "lr": 0.01,
+  "katz": true,
+  "gae_best_epoch": 34,
+  "gae_val_auc": 0.9458824176849454,
+  "train_graph_id": "structure_seed66_ab79ab655ca5e6ca",
+  "n_structure_edges": 52940,
+  "n_test_pos": 8824,
+  "device": "cpu"
+}

@@ -1,0 +1,3 @@
+trial,val_auc,seconds,hiddim,mplayers,dropout,predictor_dropout,lr_gnn,lr_pred,epochs,patience,batch_size,ln,lnnn,tailact,variant,checkpoint_id
+0,0.8781557083103987,1.1190444579988252,64,1,0.1,0.1,0.004,0.002,40,8,1024,True,True,True,orth,ocn_seed328_h64_ep3
+1,0.8800414173280677,1.8272320830001263,128,1,0.1,0.1,0.004,0.002,40,8,1024,True,True,True,orth,ocn_seed328_h128_ep3

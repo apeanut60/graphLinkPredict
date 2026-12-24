@@ -1,0 +1,12 @@
+component,uses_full_known_edges,enters_features_or_message_passing,code,verdict
+known-edge exclusion,True,False,lp_analysis/sampling.py:known_edge_keys; lp_phase3/candidates.py freeze_candidates,allowed_for_false_negative_exclusion
+CN/RA/L3/L3-norm/Katz,False,True,lp_analysis/features.py StructuralFeatures(split.adjacency),structure_graph_only
+SVD-LR,False,True,lp_analysis/models.py randomized_svd(split.adjacency),structure_graph_only
+node2vec walks,False,True,"lp_v2/node2vec.py generate_walks(..., split.structure_edges)",structure_graph_only
+GAE / GAE-dot / GAE-LR / GAE+Struct / Struct-LR,False,True,lp_analysis/models.py train_gae(split.adjacency); StructuralFeatures(split.adjacency),structure_graph_only
+Refined-GAE-adapted,False,True,lp_v2/refined_gae.py fit_refined_gae(split.adjacency),structure_graph_only
+OCN encoder and CN construction,False,True,lp_v2/ocn.py fit_ocn/predict using split.adjacency,structure_graph_only
+Louvain communities,False,False,lp_analysis/community.py detect_communities(structure_edges),structure_graph_only_diagnostic
+StandardScaler / logistic heads,False,False,lp_analysis/models.py fit_head on train pairs; lp_phase3/fusion.py scaler.fit(x_train),train_pairs_only
+validation hyperparameter selection,False,False,node2vec/refined/OCN select by validation Standard ROC-AUC,validation_only
+OCN validation context vs test Context B,False,False,val_union = val Standard/DC/DM; test_union = Standard/DC/DM/Hard-CN/Hard-Path,contexts_differ_by_design

@@ -1,0 +1,7 @@
+dataset,split_seed,hiddim,val_auc,checkpoint_id,best_epoch
+Facebook,42,128,0.9905294510348849,ocn_seed42_h128_ep4,4
+Facebook,66,128,0.9902498709973979,ocn_seed66_h128_ep1,1
+Facebook,328,128,0.990854814166178,ocn_seed328_h128_ep2,2
+LastFM,42,128,0.8746952564151798,ocn_seed42_h128_ep2,2
+LastFM,66,64,0.8642400705149663,ocn_seed66_h64_ep3,3
+LastFM,328,128,0.8705557217058633,ocn_seed328_h128_ep3,3

@@ -1,0 +1,11 @@
+dataset,seed,protocol,n_neg,n_unique,n_self_loops,n_known_edge_hits,isolate_endpoint_rate,endpoint_degree_mean,positive_degree_nodes,zero_degree_sampling_probability,is_strict_degree_match,definition
+Facebook,42,degree_corrected,8824,8824,0,0,0.0,58.79691749773345,3983,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+Facebook,66,degree_corrected,8824,8824,0,0,0.0,61.066466455122395,3986,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+Facebook,328,degree_corrected,8824,8824,0,0,0.0,60.819809610154124,3987,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+Facebook,123,degree_corrected,8824,8824,0,0,0.0,61.26331595648232,3987,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+Facebook,2026,degree_corrected,8824,8824,0,0,0.0,61.09989800543971,4005,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+LastFM,42,degree_corrected,2781,2781,0,0,0.0,15.5,6679,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+LastFM,66,degree_corrected,2781,2781,0,0,0.0,15.87180870190579,6657,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+LastFM,328,degree_corrected,2781,2781,0,0,0.0,15.421431139877742,6691,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+LastFM,123,degree_corrected,2781,2781,0,0,0.0,15.496943545487234,6653,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates
+LastFM,2026,degree_corrected,2781,2781,0,0,0.0,15.673498741459907,6644,0.0,False,P(v)=d_train(v)/sum d_i; isolates have probability 0; rejection of loops/known/duplicates

@@ -1,0 +1,13 @@
+dataset,seed,setting,n_candidates,n_unique_pairs,canonical,duplicate_pairs,label_pos,label_neg,finite_scores
+Facebook,42,standard,17648,17648,True,0,8824,8824,True
+Facebook,42,degree_corrected,17648,17648,True,0,8824,8824,True
+Facebook,66,standard,17648,17648,True,0,8824,8824,True
+Facebook,66,degree_corrected,17648,17648,True,0,8824,8824,True
+Facebook,328,standard,17648,17648,True,0,8824,8824,True
+Facebook,328,degree_corrected,17648,17648,True,0,8824,8824,True
+LastFM,42,standard,5562,5562,True,0,2781,2781,True
+LastFM,42,degree_corrected,5562,5562,True,0,2781,2781,True
+LastFM,66,standard,5562,5562,True,0,2781,2781,True
+LastFM,66,degree_corrected,5562,5562,True,0,2781,2781,True
+LastFM,328,standard,5562,5562,True,0,2781,2781,True
+LastFM,328,degree_corrected,5562,5562,True,0,2781,2781,True

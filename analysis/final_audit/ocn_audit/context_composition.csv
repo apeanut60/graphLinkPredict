@@ -1,0 +1,11 @@
+dataset,seed,n_val_union,n_test_union,n_context_a,val_test_intersection,val_equals_test,test_contains_val_standard,val_contains_test_standard,test_minus_val,val_minus_test,context_a_subset_of_test,test_candidates_in_val_union,validation_context_definition,test_context_definition
+Facebook,42,35191,119365,26463,1504,False,False,False,117861,33687,True,19,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+Facebook,66,35214,119786,26466,1457,False,False,False,118329,33757,True,11,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+Facebook,328,35215,120053,26463,1370,False,False,False,118683,33845,True,18,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+Facebook,123,35193,120386,26462,1478,False,False,False,118908,33715,True,23,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+Facebook,2026,35210,119565,26462,1404,False,False,False,118161,33806,True,18,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+LastFM,42,11119,54548,8343,81,False,False,False,54467,11038,True,0,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+LastFM,66,11119,54562,8343,90,False,False,False,54472,11029,True,0,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+LastFM,328,11117,54926,8343,88,False,False,False,54838,11029,True,0,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+LastFM,123,11123,54824,8343,71,False,False,False,54753,11052,True,0,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B
+LastFM,2026,11120,54851,8343,89,False,False,False,54762,11031,True,0,frozen val Standard/DC/DM unlabeled union,frozen Standard/DC/DM/Hard-CN/Hard-Path union = Context B

@@ -1,0 +1,7 @@
+n_pos,n_neg,pos_neg_overlap,neg_in_full_edges,pos_missing_from_full_edges,pos_in_structure_graph,neg_in_structure_graph,positives_match_reconstructed_test,canonical_pairs,split_seed,setting,n_neg_equals_n_pos
+8824,8824,0,0,0,0,0,True,True,42,standard,
+8824,8824,0,0,0,0,0,True,True,42,degree_corrected,1.0
+8824,8824,0,0,0,0,0,True,True,66,standard,
+8824,8824,0,0,0,0,0,True,True,66,degree_corrected,1.0
+8824,8824,0,0,0,0,0,True,True,328,standard,
+8824,8824,0,0,0,0,0,True,True,328,degree_corrected,1.0

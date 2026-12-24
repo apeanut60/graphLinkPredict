@@ -1,0 +1,58 @@
+{
+  "dataset": "Facebook",
+  "seed": 2026,
+  "n_test_pos": 8824,
+  "dm_coverage": 1.0,
+  "dm_matched": 8824,
+  "val_dm_coverage": 1.0,
+  "train_dm_coverage": 1.0,
+  "hard_cn": {
+    "mode": "cn",
+    "n_positives": 8824,
+    "n_queries_with_any_negative": 6840,
+    "n_queries_with_full_negatives": 3026,
+    "coverage_any": 0.7751586582048957,
+    "coverage_full": 0.3429283771532185,
+    "target_negatives_per_positive": 10,
+    "expansion_events": 104263
+  },
+  "hard_path": {
+    "mode": "path",
+    "n_positives": 8824,
+    "n_queries_with_any_negative": 8467,
+    "n_queries_with_full_negatives": 7363,
+    "coverage_any": 0.9595421577515866,
+    "coverage_full": 0.8344288304623754,
+    "target_negatives_per_positive": 10,
+    "expansion_events": 19185
+  },
+  "dc_meta": {
+    "attempts": 17648,
+    "accepted": 8824,
+    "rejected": 741,
+    "max_attempts": 17648000,
+    "n_stubs": 105880,
+    "n_positive_degree_nodes": 4005
+  },
+  "val_dc_meta": {
+    "attempts": 17646,
+    "accepted": 8823,
+    "rejected": 682,
+    "max_attempts": 17646000,
+    "n_stubs": 105880,
+    "n_positive_degree_nodes": 4005
+  },
+  "train_dc_meta": {
+    "attempts": 35294,
+    "accepted": 17647,
+    "rejected": 1453,
+    "max_attempts": 35294000,
+    "n_stubs": 105880,
+    "n_positive_degree_nodes": 4005
+  },
+  "n_val_union": 35210,
+  "n_test_union": 119565,
+  "n_context_a": 26462,
+  "n_hard_cn_unique_neg": 35813,
+  "n_hard_path_unique_neg": 61705
+}

@@ -1,0 +1,12 @@
+{
+  "n_prediction_files": 50,
+  "all_prediction_integrity_ok": true,
+  "n_metric_rows": 700,
+  "n_compared_to_phase3_table": 700,
+  "auc_table_match_rate": 1.0,
+  "ap_table_match_rate": 1.0,
+  "max_auc_table_diff": 0.0,
+  "findings_claim_match_rate": 1.0,
+  "n_findings_claims_checked": 34,
+  "n_findings_claims_matched": 34
+}

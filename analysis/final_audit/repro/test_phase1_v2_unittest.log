@@ -1,0 +1,8 @@
+
+.../Users/gjx/Documents/projects/code4Lecture/graphLinkPredict/analysis/lp_analysis/models.py:42: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/Context.cpp:923.)
+  return torch.sparse_coo_tensor(idx, val, (n_nodes, n_nodes), device=device).coalesce()
+.........
+----------------------------------------------------------------------
+Ran 12 tests in 1.780s
+
+OK

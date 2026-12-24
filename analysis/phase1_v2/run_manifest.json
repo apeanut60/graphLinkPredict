@@ -1,0 +1,34 @@
+{
+  "dataset": "Facebook Social Circles",
+  "data_sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+  "seeds": [
+    42,
+    66,
+    328
+  ],
+  "device": "cpu",
+  "models": [
+    "PA",
+    "CN",
+    "RA",
+    "L3",
+    "L3-norm",
+    "Katz",
+    "SVD-LR",
+    "node2vec",
+    "GAE-dot",
+    "GAE-LR",
+    "Refined-GAE-adapted",
+    "GAE+Struct",
+    "Struct-LR",
+    "OCN"
+  ],
+  "protocol": "60/20/10/10 structure/supervised/val/test; Standard and Degree-corrected scored from one checkpoint",
+  "historical_results_untouched": "results/facebook",
+  "n_seeds": 3,
+  "implementation": {
+    "node2vec": "custom biased walks + gensim skip-gram + logistic head",
+    "Refined-GAE-adapted": "PyTorch adaptation of GraphPKU/Refined-GAE featureless GAE++",
+    "OCN": "adapted official cn5 / CNLinkPredictorOringin"
+  }
+}

@@ -1,0 +1,13 @@
+split_seed,setting,group,n_pos,n_neg,n_total
+42,standard,intra,8400,692,9092
+42,standard,inter,424,8132,8556
+42,degree_corrected,intra,8400,563,8963
+42,degree_corrected,inter,424,8261,8685
+66,standard,intra,8445,773,9218
+66,standard,inter,379,8051,8430
+66,degree_corrected,intra,8445,591,9036
+66,degree_corrected,inter,379,8233,8612
+328,standard,intra,8419,772,9191
+328,standard,inter,405,8052,8457
+328,degree_corrected,intra,8419,573,8992
+328,degree_corrected,inter,405,8251,8656

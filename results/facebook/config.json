@@ -1,0 +1,24 @@
+{
+  "dataset": "Facebook Social Circles",
+  "url": "https://snap.stanford.edu/data/facebook_combined.txt.gz",
+  "device": "cpu",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "seeds": [
+    42,
+    66,
+    328
+  ],
+  "dim": 48,
+  "epochs": 80,
+  "patience": 12,
+  "lr": 0.01,
+  "katz": true,
+  "split": [
+    0.6,
+    0.2,
+    0.1,
+    0.1
+  ],
+  "threads": 4
+}

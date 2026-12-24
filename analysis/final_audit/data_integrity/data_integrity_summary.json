@@ -1,0 +1,20 @@
+{
+  "facebook_nodes_edges": [
+    4039,
+    88234
+  ],
+  "lastfm_nodes_edges": [
+    7624,
+    27806
+  ],
+  "facebook_sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+  "lastfm_sha256": "548eacff61bff564ab5007831fa4a7a30e1a3956075ffd24e43310ed33555842",
+  "all_splits_disjoint": true,
+  "all_unions_equal_full": true,
+  "no_test_or_val_in_structure": true,
+  "all_frozen_splits_match": true,
+  "facebook_mean_degree": 43.69101262688784,
+  "lastfm_mean_degree": 7.2943336831059815,
+  "facebook_average_clustering": 0.6055467186200871,
+  "lastfm_average_clustering": 0.21941842432708525
+}

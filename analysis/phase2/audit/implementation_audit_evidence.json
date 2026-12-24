@@ -1,0 +1,119 @@
+{
+  "node2vec_transition": {
+    "neighbors_of_1": [
+      0,
+      2,
+      3
+    ],
+    "weights": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "expected_unnormalized": {
+      "return_0": 1.0,
+      "node_2": 2.0,
+      "node_3": 1.0
+    },
+    "sum": 1.0
+  },
+  "node2vec_walks_only_use_given_edges": {
+    "n_walks": 8,
+    "example": [
+      2,
+      1,
+      0,
+      1,
+      3,
+      1
+    ],
+    "all_steps_are_edges_or_stay": true
+  },
+  "no_val_test_in_structure": {
+    "val_overlap": 0,
+    "test_overlap": 0,
+    "train_pos_overlap": 0
+  },
+  "refined_checkpoint_reload_max_abs": 0.0,
+  "refined_encode_shape": [
+    30,
+    16
+  ],
+  "refined_param_count": 1857,
+  "ocn_checkpoint_reload_max_abs": 0.0,
+  "ocn_batch8_vs_full_max_abs": 0.020897328853607178,
+  "ocn_param_count": 2837,
+  "ocn_column_normalize_batch_effect": {
+    "small_rows": 5,
+    "large_rows": 15,
+    "first5_max_abs_diff": 0.0,
+    "cn1_official_quirk_zero_unit_columns": true
+  },
+  "facebook_seed42_reload": {
+    "node2vec_max_abs_vs_phase1": 0.0,
+    "refined_max_abs_vs_phase1": 0.0,
+    "ocn_official_batch_max_abs_vs_phase1": 0.0,
+    "score_pair_alignment_rows": 17648,
+    "canonical_pairs": true
+  },
+  "lastfm_quality": {
+    "dataset": "LastFM",
+    "path": "/Users/gjx/Documents/projects/code4Lecture/graphLinkPredict/data/lastfm_asia/lastfm_asia_edges.csv",
+    "sha256": "548eacff61bff564ab5007831fa4a7a30e1a3956075ffd24e43310ed33555842",
+    "n_raw_rows": 27806,
+    "n_nodes_raw_unique": 7624,
+    "original_id_min": 0,
+    "original_id_max": 7623,
+    "original_ids_contiguous": true,
+    "n_self_loops_removed": 0,
+    "n_duplicate_or_reverse_removed": 0,
+    "n_undirected_edges": 27806,
+    "n_isolates": 0,
+    "n_degree_1": 1754,
+    "degree_min": 1,
+    "degree_max": 216,
+    "degree_mean": 7.2943336831059815,
+    "degree_median": 4.0,
+    "n_components": 1,
+    "lcc_size": 7624,
+    "average_clustering": 0.21941842432708525,
+    "transitivity": 0.178622548153384,
+    "density": 0.0009568849118596328,
+    "kept_isolates": true,
+    "kept_all_components": true,
+    "used_node_attributes": false,
+    "used_node_labels": false,
+    "directed_file": false,
+    "preprocessing": "remap unique IDs; canonicalize undirected edges; drop self-loops and duplicates; keep isolates and all components"
+  },
+  "facebook_quality": {
+    "dataset": "Facebook",
+    "path": "/Users/gjx/Documents/projects/code4Lecture/graphLinkPredict/data/facebook_combined.txt.gz",
+    "sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+    "n_raw_rows": 88234,
+    "n_nodes_raw_unique": 4039,
+    "original_id_min": 0,
+    "original_id_max": 4038,
+    "original_ids_contiguous": true,
+    "n_self_loops_removed": 0,
+    "n_duplicate_or_reverse_removed": 0,
+    "n_undirected_edges": 88234,
+    "n_isolates": 0,
+    "n_degree_1": 75,
+    "degree_min": 1,
+    "degree_max": 1045,
+    "degree_mean": 43.69101262688784,
+    "degree_median": 25.0,
+    "n_components": 1,
+    "lcc_size": 4039,
+    "average_clustering": 0.6055467186200871,
+    "transitivity": 0.5191742775433075,
+    "density": 0.010819963503439287,
+    "kept_isolates": true,
+    "kept_all_components": true,
+    "used_node_attributes": false,
+    "used_node_labels": false,
+    "directed_file": false,
+    "preprocessing": "remap unique IDs; canonicalize undirected edges; drop self-loops and duplicates; keep isolates and all components"
+  }
+}

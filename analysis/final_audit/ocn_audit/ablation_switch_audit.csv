@@ -1,0 +1,5 @@
+variant,predictor_variant_attr,expected_behavior,code
+full,full,normalize + orthogonalize + normalize,lp_v2/ocn.py OCNPredictor.orthogonalize
+orth,orth,orthogonalize only,lp_v2/ocn.py OCNPredictor.orthogonalize
+normalized,normalized,normalize only,lp_v2/ocn.py OCNPredictor.orthogonalize
+base,base,raw CN1/CN2,lp_v2/ocn.py OCNPredictor.orthogonalize

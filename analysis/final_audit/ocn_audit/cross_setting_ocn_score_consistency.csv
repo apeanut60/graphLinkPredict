@@ -1,0 +1,11 @@
+dataset,seed,n_pairwise_shared_comparisons,n_score_mismatch_gt_1e-6,max_abs_diff,same_pair_consistent_across_settings
+Facebook,42,101832,0,0.0,True
+Facebook,66,101576,0,0.0,True
+Facebook,328,101994,0,0.0,True
+Facebook,123,102194,0,0.0,True
+Facebook,2026,101722,0,0.0,True
+LastFM,42,32441,0,0.0,True
+LastFM,66,32360,0,0.0,True
+LastFM,328,32148,0,0.0,True
+LastFM,123,32108,0,0.0,True
+LastFM,2026,32360,0,0.0,True

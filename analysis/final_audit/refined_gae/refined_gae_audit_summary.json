@@ -1,0 +1,7 @@
+{
+  "lastfm_refined_dc_negative_spearman_mean": 0.9618777012051642,
+  "n_missing_train_test_combinations": 0,
+  "per_candidate_control_predictions_exist": false,
+  "matrix_source": "phase3 summary CSV; cannot independently rescore without per-candidate control predictions",
+  "gae_dot_recovery_does_not_prove_refined_mechanism": true
+}

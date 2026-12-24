@@ -1,0 +1,22 @@
+{
+  "dataset": "Facebook Social Circles",
+  "split_seed": 66,
+  "eval_seed": 10066,
+  "train_graph_id": "structure_seed66_ab79ab655ca5e6ca",
+  "checkpoint_id": "refit_seed66_gaeEpoch34_dim48",
+  "historical_standard_scores": "/Users/gjx/Documents/projects/code4Lecture/graphLinkPredict/results/facebook/scores_seed_66.csv.gz",
+  "standard_candidates": "historical notebook random test split",
+  "degree_corrected_negatives": {
+    "attempts": 17648,
+    "accepted": 8824,
+    "rejected": 726,
+    "max_attempts": 17648000,
+    "n_stubs": 105880,
+    "n_positive_degree_nodes": 3986,
+    "split_seed": 66,
+    "eval_seed": 10066,
+    "n_needed": 8824
+  },
+  "k_requested": 100,
+  "k_used": 100
+}

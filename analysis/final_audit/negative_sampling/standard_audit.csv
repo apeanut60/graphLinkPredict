@@ -1,0 +1,11 @@
+dataset,seed,protocol,n_neg,n_unique,n_self_loops,n_known_edge_hits,n_overlap_test_pos,shared_across_models,source
+Facebook,42,standard,8824,8824,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+Facebook,66,standard,8824,8824,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+Facebook,328,standard,8824,8824,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+Facebook,123,standard,8824,8824,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+Facebook,2026,standard,8824,8824,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+LastFM,42,standard,2781,2781,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+LastFM,66,standard,2781,2781,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+LastFM,328,standard,2781,2781,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+LastFM,123,standard,2781,2781,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg
+LastFM,2026,standard,2781,2781,0,0,0,True,frozen candidates.npz test_neg; identical to split_edges test_neg

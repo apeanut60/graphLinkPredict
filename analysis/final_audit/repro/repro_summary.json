@@ -1,0 +1,7 @@
+{
+  "tests_all_passed": true,
+  "reload_max_abs_diff": 1.9921875036743586e-05,
+  "reload_all_within_1e-5": false,
+  "git_commit": "unavailable",
+  "spotcheck_only": true
+}

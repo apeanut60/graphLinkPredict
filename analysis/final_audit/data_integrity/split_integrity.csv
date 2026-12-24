@@ -1,0 +1,11 @@
+dataset,seed,n_structure,n_train_pos,n_val_pos,n_test_pos,expected_structure,expected_train,expected_val,expected_test,counts_match_60_20_10_10,pairwise_disjoint,union_equals_full,n_union,n_full,test_edges_in_structure,val_edges_in_structure,train_edges_in_structure,structure_isolates,test_pos_isolate_endpoint_rate,test_pos_cn0_rate,overlap_structure_train,overlap_structure_val,overlap_structure_test,overlap_train_val,overlap_train_test,overlap_val_test,frozen_structure_equal,frozen_test_pos_equal_as_set,frozen_val_pos_equal_as_set,frozen_train_pos_equal_as_set,frozen_test_neg_equal_as_set,lib_pair_keys_consistent
+Facebook,42,52940,17647,8823,8824,52940,17647,8823,8824,True,True,True,88234,88234,0,0,0,56,0.0028331822302810517,0.02413871260199456,0,0,0,0,0,0,True,True,True,True,True,True
+Facebook,66,52940,17647,8823,8824,52940,17647,8823,8824,True,True,True,88234,88234,0,0,0,53,0.003399818676337262,0.02255213055303717,0,0,0,0,0,0,True,True,True,True,True,True
+Facebook,328,52940,17647,8823,8824,52940,17647,8823,8824,True,True,True,88234,88234,0,0,0,52,0.0022665457842248413,0.024932003626473256,0,0,0,0,0,0,True,True,True,True,True,True
+Facebook,123,52940,17647,8823,8824,52940,17647,8823,8824,True,True,True,88234,88234,0,0,0,52,0.001813236627379873,0.020512239347234815,0,0,0,0,0,0,True,True,True,True,True,True
+Facebook,2026,52940,17647,8823,8824,52940,17647,8823,8824,True,True,True,88234,88234,0,0,0,34,0.0012466001813236627,0.02232547597461469,0,0,0,0,0,0,True,True,True,True,True,True
+LastFM,42,16683,5561,2781,2781,16683,5561,2781,2781,True,True,True,27806,27806,0,0,0,945,0.11650485436893204,0.4487594390507012,0,0,0,0,0,0,True,True,True,True,True,True
+LastFM,66,16683,5561,2781,2781,16683,5561,2781,2781,True,True,True,27806,27806,0,0,0,967,0.11830276878820568,0.45235526788924846,0,0,0,0,0,0,True,True,True,True,True,True
+LastFM,328,16683,5561,2781,2781,16683,5561,2781,2781,True,True,True,27806,27806,0,0,0,933,0.11039194534340166,0.4613448399856167,0,0,0,0,0,0,True,True,True,True,True,True
+LastFM,123,16683,5561,2781,2781,16683,5561,2781,2781,True,True,True,27806,27806,0,0,0,971,0.11686443725278677,0.46098525710176197,0,0,0,0,0,0,True,True,True,True,True,True
+LastFM,2026,16683,5561,2781,2781,16683,5561,2781,2781,True,True,True,27806,27806,0,0,0,980,0.12225818051060769,0.46350233728874507,0,0,0,0,0,0,True,True,True,True,True,True

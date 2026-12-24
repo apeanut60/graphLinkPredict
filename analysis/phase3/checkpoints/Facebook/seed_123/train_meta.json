@@ -1,0 +1,24 @@
+{
+  "dataset": "Facebook",
+  "seed": 123,
+  "legacy_seconds": 1.7770131659999606,
+  "node2vec_seconds": 341.56585091699526,
+  "refined_seconds": 51.338198707999254,
+  "ocn_seconds": 18.485118083000998,
+  "ocn_val_auc": 0.9912861631042756,
+  "ocn_config": {
+    "hiddim": 128,
+    "mplayers": 1,
+    "dropout": 0.1,
+    "predictor_dropout": 0.1,
+    "lr_gnn": 0.004,
+    "lr_pred": 0.002,
+    "epochs": 40,
+    "patience": 8,
+    "batch_size": 1024,
+    "ln": true,
+    "lnnn": true,
+    "tailact": true,
+    "variant": "full"
+  }
+}

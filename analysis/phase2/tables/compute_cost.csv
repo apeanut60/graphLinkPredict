@@ -1,0 +1,22 @@
+dataset,seed,model,params,train_seconds,note
+Facebook,42,node2vec,516992.0,,phase1_v2 checkpoint reused
+Facebook,42,Refined-GAE-adapted,599681.0,,phase1_v2 checkpoint reused
+Facebook,42,OCN,650501.0,,phase1_v2 checkpoint reused; test scoring union context
+LastFM,42,legacy_family,,0.8744233330071438,SVD-LR/GAE/Struct-LR
+LastFM,42,node2vec,975872.0,592.3683977920009,6-trial validation search
+LastFM,42,Refined-GAE-adapted,2280961.0,4.377985540995724,2-trial validation search
+LastFM,42,OCN,1109381.0,2.2875603749998845,2-trial validation search; test scoring union context
+Facebook,66,node2vec,516992.0,,phase1_v2 checkpoint reused
+Facebook,66,Refined-GAE-adapted,1363201.0,,phase1_v2 checkpoint reused
+Facebook,66,OCN,292485.0,,phase1_v2 checkpoint reused; test scoring union context
+LastFM,66,legacy_family,,0.32736437499988824,SVD-LR/GAE/Struct-LR
+LastFM,66,node2vec,975872.0,584.5370788330038,6-trial validation search
+LastFM,66,Refined-GAE-adapted,1058561.0,4.40245266599959,2-trial validation search
+LastFM,66,OCN,521925.0,2.6202348330043606,2-trial validation search; test scoring union context
+Facebook,328,node2vec,516992.0,,phase1_v2 checkpoint reused
+Facebook,328,Refined-GAE-adapted,1363201.0,,phase1_v2 checkpoint reused
+Facebook,328,OCN,650501.0,,phase1_v2 checkpoint reused; test scoring union context
+LastFM,328,legacy_family,,0.28063837499939837,SVD-LR/GAE/Struct-LR
+LastFM,328,node2vec,975872.0,593.2128935419969,6-trial validation search
+LastFM,328,Refined-GAE-adapted,2280961.0,4.241340667002078,2-trial validation search
+LastFM,328,OCN,1109381.0,2.362557124994055,2-trial validation search; test scoring union context

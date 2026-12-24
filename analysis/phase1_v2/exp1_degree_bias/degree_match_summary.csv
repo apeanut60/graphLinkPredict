@@ -1,0 +1,5 @@
+setting,label,mean_degree,median_degree,std_degree
+standard,positive,64.07445602901178,50.0,72.0833950204954
+standard,negative,25.72489800543971,15.0,30.463718697416176
+degree_corrected,positive,64.07445602901178,50.0,72.0833950204954
+degree_corrected,negative,60.22773118766999,47.0,63.59388834632626

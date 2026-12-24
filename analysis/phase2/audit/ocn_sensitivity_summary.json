@@ -1,0 +1,12 @@
+{
+  "facebook_sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+  "n_rows": 45,
+  "max_repeat_abs": 0.0,
+  "max_shuffle_abs": 15.511934280395508,
+  "max_full_vs_original_abs": 15.247488021850586,
+  "min_full_spearman": 0.8809570450632326,
+  "max_expand_abs": 14.556413650512695,
+  "max_same_pair_batch_abs": 12.880542278289795,
+  "union_positive_max_abs": 0.0,
+  "original_positive_max_abs": 7.376849174499512
+}

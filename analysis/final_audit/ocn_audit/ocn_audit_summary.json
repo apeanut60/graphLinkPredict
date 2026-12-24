@@ -1,0 +1,12 @@
+{
+  "val_and_test_contexts_identical": false,
+  "any_test_standard_in_val_union": true,
+  "cross_setting_scores_consistent": true,
+  "max_cross_setting_abs_diff": 0.0,
+  "two_pass_max_abs_diff": 0.0,
+  "early_stopping_change_under_new_val_context": "unverified_without_retraining",
+  "official_implementation_ran": false,
+  "implementation_class": "Adapted implementation",
+  "paper": "Wang, Wang, Zhang, NeurIPS 2025, arXiv:2505.19719",
+  "official_commit_claimed": "530c142779f3039fd978e97a2e775426d9d3d49f"
+}

@@ -1,0 +1,12 @@
+{
+  "facebook_hard_cn_coverage_any_mean": 0.7769038984587489,
+  "facebook_hard_cn_coverage_full_mean": 0.3429283771532185,
+  "facebook_hard_cn_pos_cn_mean": 19.770580235720765,
+  "facebook_hard_cn_neg_cn_mean": 10.861189455163824,
+  "facebook_hard_cn_name": "CN-aware hard negative sampling",
+  "dm_coverage_all_one": true,
+  "pa_dm_auc_mean_facebook": 0.5000016105215398,
+  "pa_dm_auc_mean_lastfm": 0.49999998707001503,
+  "dc_is_strict_degree_match": false,
+  "ocn_subset_scores": "extracted from frozen Context B predictions; not renormalized"
+}

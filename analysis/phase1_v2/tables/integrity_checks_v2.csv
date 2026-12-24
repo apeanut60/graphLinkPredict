@@ -1,0 +1,7 @@
+split_seed,setting,n_structure_edges,n_pos,n_neg,pos_neg_overlap,neg_in_full_edges,pos_in_structure,n_candidates
+42,standard,52940,8824,8824,0,0,0,17648
+42,degree_corrected,52940,8824,8824,0,0,0,17648
+66,standard,52940,8824,8824,0,0,0,17648
+66,degree_corrected,52940,8824,8824,0,0,0,17648
+328,standard,52940,8824,8824,0,0,0,17648
+328,degree_corrected,52940,8824,8824,0,0,0,17648

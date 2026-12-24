@@ -1,0 +1,3 @@
+trial,val_auc,seconds,emb_dim,hidden,prop_step,mlp_layers,dropout,residual,lr,epochs,patience,batch_size,mlp_res,norm,checkpoint_id
+0,0.8107661779003023,1.6546252080006525,128,128,2,4,0.3,0.1,0.001,120,15,2048,True,False,refinedGAE_seed123_h128_L4_ep3
+1,0.8112220891726762,3.3575385000003735,256,256,2,4,0.3,0.1,0.001,120,15,2048,True,False,refinedGAE_seed123_h256_L4_ep2

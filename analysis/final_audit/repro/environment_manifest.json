@@ -1,0 +1,23 @@
+{
+  "python": "3.11.18 (main, Oct 26 2026, 18:15:19) [Clang 20.1.8 ]",
+  "executable": "/opt/homebrew/Caskroom/miniconda/base/envs/linkPred/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scipy": "1.17.1",
+  "sklearn": "1.9.1",
+  "networkx": "3.6.1",
+  "torch": "2.15.0",
+  "device": "cpu",
+  "conda_env": "linkPred",
+  "git_commit": "unavailable",
+  "git_status": "not_a_git_repository",
+  "entry_points": {
+    "audit_scripts": "analysis/final_audit/scripts/",
+    "phase3_predictions": "analysis/phase3/predictions/",
+    "tests": "tests/test_phase1.py, tests/test_phase1_v2.py, tests/test_phase2.py, tests/test_phase3.py"
+  },
+  "retraining": false,
+  "official_ocn_ran": false,
+  "official_refined_gae_ran": false
+}

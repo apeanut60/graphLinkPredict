@@ -1,0 +1,6 @@
+Dataset: Facebook Social Circles; runs: 3
+Highest mean AUC: Struct-LR = 0.9919
+PA paired win: 0.7716 -> 0.5121
+Matching coverage: 99.40%; exact: 94.52%
+GAE fusion gain: +3.16 percentage points
+One static social network; no future-link or causal claim.

@@ -1,0 +1,58 @@
+{
+  "dataset": "LastFM",
+  "seed": 66,
+  "n_test_pos": 2781,
+  "dm_coverage": 1.0,
+  "dm_matched": 2781,
+  "val_dm_coverage": 1.0,
+  "train_dm_coverage": 1.0,
+  "hard_cn": {
+    "mode": "cn",
+    "n_positives": 2781,
+    "n_queries_with_any_negative": 2682,
+    "n_queries_with_full_negatives": 2415,
+    "coverage_any": 0.9644012944983819,
+    "coverage_full": 0.8683926645091694,
+    "target_negatives_per_positive": 10,
+    "expansion_events": 11253
+  },
+  "hard_path": {
+    "mode": "path",
+    "n_positives": 2781,
+    "n_queries_with_any_negative": 2704,
+    "n_queries_with_full_negatives": 2313,
+    "coverage_any": 0.972312117943186,
+    "coverage_full": 0.8317152103559871,
+    "target_negatives_per_positive": 10,
+    "expansion_events": 4176
+  },
+  "dc_meta": {
+    "attempts": 5562,
+    "accepted": 2781,
+    "rejected": 40,
+    "max_attempts": 5562000,
+    "n_stubs": 33366,
+    "n_positive_degree_nodes": 6657
+  },
+  "val_dc_meta": {
+    "attempts": 5562,
+    "accepted": 2781,
+    "rejected": 34,
+    "max_attempts": 5562000,
+    "n_stubs": 33366,
+    "n_positive_degree_nodes": 6657
+  },
+  "train_dc_meta": {
+    "attempts": 11122,
+    "accepted": 5561,
+    "rejected": 76,
+    "max_attempts": 11122000,
+    "n_stubs": 33366,
+    "n_positive_degree_nodes": 6657
+  },
+  "n_val_union": 11119,
+  "n_test_union": 54562,
+  "n_context_a": 8343,
+  "n_hard_cn_unique_neg": 24056,
+  "n_hard_path_unique_neg": 23923
+}

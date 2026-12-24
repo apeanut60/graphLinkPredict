@@ -1,0 +1,4 @@
+algorithm,resolution,threshold,seed,n_communities,modularity,size_min,size_max,size_median,n_singleton,n_nodes,n_structure_edges,split_seed,train_graph_id
+networkx.louvain_communities,1.0,1e-07,42,77,0.835652157484455,1,538,1.0,56,4039,52940,42,structure_seed42_020f8ac32c5725a0
+networkx.louvain_communities,1.0,1e-07,66,72,0.8351354078699127,1,541,1.0,53,4039,52940,66,structure_seed66_ab79ab655ca5e6ca
+networkx.louvain_communities,1.0,1e-07,328,69,0.8359631072962684,1,538,1.0,52,4039,52940,328,structure_seed328_12fe8d634730d535

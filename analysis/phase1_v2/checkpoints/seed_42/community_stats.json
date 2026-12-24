@@ -1,0 +1,15 @@
+{
+  "algorithm": "networkx.louvain_communities",
+  "resolution": 1.0,
+  "threshold": 1e-07,
+  "seed": 42,
+  "n_communities": 77,
+  "modularity": 0.835652157484455,
+  "size_min": 1,
+  "size_max": 538,
+  "size_median": 1.0,
+  "n_singleton": 56,
+  "n_nodes": 4039,
+  "n_structure_edges": 52940,
+  "train_graph_id": "structure_seed42_020f8ac32c5725a0"
+}

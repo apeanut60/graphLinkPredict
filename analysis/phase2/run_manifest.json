@@ -1,0 +1,55 @@
+{
+  "phase": "phase2",
+  "created": "2026-12-24",
+  "python": "/opt/homebrew/Caskroom/miniconda/base/envs/linkPred/bin/python",
+  "preserved_historical_outputs": [
+    "results/facebook/",
+    "analysis/findings.md",
+    "analysis/phase1_v2/"
+  ],
+  "datasets": {
+    "Facebook": {
+      "path": "data/facebook_combined.txt.gz",
+      "sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7",
+      "n_nodes": 4039,
+      "n_undirected_edges": 88234
+    },
+    "LastFM": {
+      "path": "data/lastfm_asia/lastfm_asia_edges.csv",
+      "sha256": "548eacff61bff564ab5007831fa4a7a30e1a3956075ffd24e43310ed33555842",
+      "n_nodes": 7624,
+      "n_undirected_edges": 27806,
+      "used_node_attributes": false,
+      "used_node_labels": false
+    }
+  },
+  "seeds": [42, 66, 328],
+  "split": "60/20/10/10",
+  "ocn_main_protocol": "union_context_full_set",
+  "ocn_official_commit": "530c142779f3039fd978e97a2e775426d9d3d49f",
+  "refined_official_commit": "5bcf00ee42134a31995bbc7bcc5359810aa99b6c",
+  "missingness": {
+    "keep_fraction_of_structure": 0.75,
+    "node_centric_node_fraction": 0.20,
+    "frozen_before_test_metrics": true
+  },
+  "facebook_main_models": "reused analysis/phase1_v2 checkpoints; OCN rescored under protocol v3",
+  "lastfm_main_models": "trained in analysis/phase2/checkpoints/LastFM",
+  "ablation_variants": ["OCN-Orth", "OCN-normalizedCN", "Full-OCN"],
+  "not_run": [
+    "Facebook-best hyperparameter transfer to LastFM",
+    "OCN-3",
+    "official CUDA/PyG/DGL reference runs"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=analysis python -m unittest tests.test_phase1 tests.test_phase1_v2 tests.test_phase2",
+    "n_tests": 33,
+    "status": "passed"
+  },
+  "outputs": {
+    "findings": "analysis/phase2/findings_phase2.md",
+    "p0_audit": "analysis/phase2/audit/",
+    "predictions": "analysis/phase2/predictions/",
+    "figures": "analysis/phase2/figures/"
+  }
+}
