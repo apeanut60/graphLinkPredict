@@ -29,7 +29,12 @@
 % =========================================================
 % 2. 宏包加载 (补全了之前遗漏的常用包)
 % =========================================================
-\RequirePackage[fontset=windows,zihao={-4}]{ctex}
+\RequirePackage{iftex}
+\ifXeTeX
+  \RequirePackage[fontset=mac,zihao={-4},heading=true]{ctex}
+\else
+  \RequirePackage[fontset=windows,zihao={-4},heading=true]{ctex}
+\fi
 \RequirePackage{setspace}
 \RequirePackage{graphicx}
 \RequirePackage{listings}
@@ -109,15 +114,41 @@
 % 【修复 head height 警告】增加 headheight 设置
 \geometry{left=3.17cm, right=3.17cm, top=2.54cm, bottom=2.54cm, headheight=22pt}
 
-\RequirePackage{iftex}
 \ifXeTeX
-  \setmainfont{Times New Roman}
-  % 【修复字体警告】开启伪粗体，解决 "Font shape undefined"
-  \newCJKfontfamily\HWST{华文宋体}[AutoFakeBold]
+  \setmainfont{Times New Roman}[
+    BoldFont = Times New Roman Bold,
+    ItalicFont = Times New Roman Italic,
+    BoldItalicFont = Times New Roman Bold Italic
+  ]
+  \setCJKmainfont{FangSong_GB2312}[AutoFakeBold=2.5]
+  \setCJKfamilyfont{zhfs}{FangSong_GB2312}[AutoFakeBold=2.5]
+  \setCJKfamilyfont{zhhei}{Heiti SC Medium}[AutoFakeBold=2]
+  \setCJKsansfont{Heiti SC Medium}[AutoFakeBold=2]
+  \RenewDocumentCommand{\fangsong}{}{\CJKfamily{zhfs}}
+  \RenewDocumentCommand{\heiti}{}{\CJKfamily{zhhei}}
+  \newCJKfontfamily\HWST{Songti SC}[AutoFakeBold]
 \else
-  % pdfLaTeX 不能使用 fontspec。本机若拦截 xdvipdfmx，课程设计封面改用 ctex 自带宋体。
+  % pdfLaTeX 不能直接调用 Times New Roman 与本机仿宋，正文退回仿宋族和西文衬线体。
+  \AtBeginDocument{\fangsong}
   \newcommand{\HWST}{\songti}
 \fi
+% 正文中文用仿宋，各级标题用黑体。
+\ctexset{
+  section/format       = \heiti\zihao{4}\raggedright,
+  subsection/format    = \heiti\zihao{-4}\raggedright,
+  subsubsection/format = \heiti\zihao{-4}\raggedright,
+  paragraph/format     = \heiti\zihao{-4}\raggedright,
+  subparagraph/format  = \heiti\zihao{-4}\raggedright
+}
+\DeclareCaptionFont{heiti}{\heiti}
+\captionsetup{font={small,heiti}, labelfont={small,heiti}}
+\let\ahu@l@section\l@section
+\renewcommand*{\l@section}[2]{\ahu@l@section{{\heiti #1}}{#2}}
+\let\ahu@l@subsection\l@subsection
+\renewcommand*{\l@subsection}[2]{\ahu@l@subsection{{\heiti #1}}{#2}}
+\let\ahu@l@subsubsection\l@subsubsection
+\renewcommand*{\l@subsubsection}[2]{\ahu@l@subsubsection{{\heiti #1}}{#2}}
+\AtBeginDocument{\fangsong}
 \graphicspath{{logo/}{pic/}}
 
 % =========================================================
@@ -187,7 +218,7 @@
 \if@coursedesign
   % 课设报告模式：左上角显示章节标题
   \automark[section]{section}
-  \ihead{\zihao{-5}\songti\headmark}
+  \ihead{\zihao{-5}\fangsong\headmark}
 \else
   % 实验报告模式：居中显示学院和报告类型
   \chead{\zihao{-5}\songti 安徽大学电子信息工程学院\quad 实验报告}
@@ -239,11 +270,11 @@
           \large\makebox[4em]{\textsf{##1}}\quad\underline{\makebox[15em]{##2}}%
        }
        
-       \ahu@reportinfo{\zihao{-2}\songti 学\hspace{\fill}院}{\zihao{-2}\songti \@academy}\\[10pt]
-       \ahu@reportinfo{\zihao{-2}\songti 专\hspace{\fill}业}{\zihao{-2}\songti \@major}\\[8pt]
-       \ahu@reportinfo{\zihao{-2}\songti 年\hspace{\fill}级}{\zihao{-2} \songti \@grade}\\[8pt]
-       \ahu@reportinfo{\zihao{-2}\songti 学\hspace{\fill}号}{\zihao{-2}\songti \@stuid}\\[8pt]
-       \ahu@reportinfo{\zihao{-2}\songti 姓\hspace{\fill}名}{\zihao{-2}\songti \@name}\\
+       \ahu@reportinfo{\zihao{-2}\fangsong 学\hspace{\fill}院}{\zihao{-2}\fangsong \@academy}\\[10pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 专\hspace{\fill}业}{\zihao{-2}\fangsong \@major}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 年\hspace{\fill}级}{\zihao{-2} \fangsong \@grade}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 学\hspace{\fill}号}{\zihao{-2}\fangsong \@stuid}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 姓\hspace{\fill}名}{\zihao{-2}\fangsong \@name}\\
        \vspace*{\fill}
     \end{titlepage}
   \else

@@ -7,16 +7,16 @@
 \contentsline {subsection}{\numberline {2.3}评测协议}{6}{subsection.2.3}%
 \contentsline {section}{\numberline {3}问题定义}{6}{section.3}%
 \contentsline {section}{\numberline {4}方法}{7}{section.4}%
-\contentsline {subsection}{\numberline {4.1}启发式方法}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}启发式方法}{7}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}浅层表示与 node2vec}{8}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}图自编码器及其适配对照}{9}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}OCN 适配实现}{10}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}结构特征对照}{11}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.4}OCN 适配实现}{9}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}结构特征对照}{10}{subsection.4.5}%
 \contentsline {section}{\numberline {5}实验设计}{11}{section.5}%
 \contentsline {subsection}{\numberline {5.1}数据集}{11}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}划分、训练与重复}{11}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}评价协议}{12}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}指标、局部排序与 AUC 分解}{13}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.4}指标、局部排序与 AUC 分解}{12}{subsection.5.4}%
 \contentsline {section}{\numberline {6}结果分析}{13}{section.6}%
 \contentsline {subsection}{\numberline {6.1}随机负采样下的整体表现}{13}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}度数校正与度匹配}{17}{subsection.6.2}%
