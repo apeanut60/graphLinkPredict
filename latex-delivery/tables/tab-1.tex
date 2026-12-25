@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{1}
+\caption{各方法利用的社交网络信息及比较目的}
+\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.10cm}>{\raggedright\arraybackslash}p{3.20cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.15cm}}
+\toprule
+类别 & 方法 & 主要信息 & 比较内容 \\
+\midrule
+启发式 & PA & 两端用户的度数 & 端点度数的判别能力 \\
+启发式 & CN、RA & 共同邻居及其度数 & 共同邻居加权的作用 \\
+启发式 & L3、L3-norm、Katz & 三步路径与多步游走 & 路径长度与加权方式\linebreak{}的影响 \\
+启发式特征组合\linebreak{}（监督学习） & Struct-LR & CN、RA 和 L3-norm & 联合使用三项指标\linebreak{}的预测增益 \\
+图嵌入 & SVD-LR、node2vec & 邻接矩阵的低秩近似\linebreak{}或随机游走共现 & 两类节点表示\linebreak{}的预测性能 \\
+图神经网络 & GAE-dot、GAE-LR & 同一图卷积编码器\linebreak{}的输出 & 内积与逻辑回归\linebreak{}的评分差异 \\
+图神经网络 & Refined-GAE & 线性图卷积\linebreak{}与多层预测头 & 图自编码器配置的影响 \\
+图神经网络 & OCN & 节点表示与多阶\linebreak{}邻域重叠 & 多阶共同邻居的作用 \\
+图神经网络 & GAE+Struct & GAE 节点表示\linebreak{}与成对结构特征 & 结构特征对节点表示\linebreak{}的补充作用 \\
+\bottomrule
+\end{tabularx}
+\end{table}

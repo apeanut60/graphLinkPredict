@@ -1,0 +1,40 @@
+\contentsline {section}{\numberline {1}引言}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}研究背景}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}研究问题与贡献}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}相关工作}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}社交网络中的关系形成与启发式预测}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}图嵌入与图神经网络}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}社交网络链路预测的比较研究与评测条件}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}问题定义}{5}{section.3}%
+\contentsline {section}{\numberline {4}链路预测方法}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}启发式指标及其组合}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}图嵌入方法}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}图自编码器的节点编码与链路评分}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}正交共同邻居方法（OCN）}{8}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}节点表示与显式结构特征的融合}{9}{subsection.4.5}%
+\contentsline {section}{\numberline {5}实验设计}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}社交网络数据集}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}数据划分与模型训练}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}候选用户对的构造}{10}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}评价指标}{11}{subsection.5.4}%
+\contentsline {section}{\numberline {6}结果分析}{12}{section.6}%
+\contentsline {subsection}{\numberline {6.1}两类社交网络中的方法排名（H1）}{12}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}局部加权与多步联系的作用}{13}{subsubsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.2}邻域重叠和用户度数对方法排名的影响（H2）}{13}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}共同邻居分组与总体 AUC 分解}{13}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}端点度数相近时的排序}{15}{subsubsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {6.2.3}共同邻居或最短路径相近时的排序}{16}{subsubsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.3}节点表示与显式结构特征的互补性（H3）}{18}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}节点表示、模型组件与负采样的对照实验}{19}{subsection.6.4}%
+\contentsline {section}{\numberline {7}讨论}{22}{section.7}%
+\contentsline {subsection}{\numberline {7.1}邻域重叠与方法选择}{22}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}节点表示的增量价值}{22}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}研究范围与后续工作}{22}{subsection.7.3}%
+\contentsline {section}{\numberline {8}结论}{23}{section.8}%
+\contentsline {section}{参考文献}{23}{section*.19}%
+\contentsline {section}{附录 A\hskip 1em\relax 实验设置与补充结果}{25}{section*.22}%
+\contentsline {subsection}{\numberline {A.1}模型训练与超参数选择}{25}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Facebook 好友网络上的方法比较}{26}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}LastFM Asia 相互关注网络上的方法比较}{29}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}固定正例子集后不同负采样方法的比较}{31}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}归一化候选集对 OCN 排序的影响}{31}{subsection.A.5}%

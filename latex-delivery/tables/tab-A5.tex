@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{A5}
+\caption{两种困难负采样下的 AP（Facebook）}
+\label{tab:A5}
+\begin{tabular}{lcc}
+\toprule
+方法 & Hard-CN & Hard-Path \\
+\midrule
+PA & 0.3967\(\pm\)0.0041 & 0.1904\(\pm\)0.0051 \\
+CN & 0.4079\(\pm\)0.0047 & 0.3895\(\pm\)0.0026 \\
+RA & \textbf{0.5351\(\pm\)0.0033} & \textbf{0.5324\(\pm\)0.0029} \\
+L3 & 0.3761\(\pm\)0.0043 & 0.3306\(\pm\)0.0029 \\
+L3-norm & 0.4073\(\pm\)0.0044 & 0.3743\(\pm\)0.0028 \\
+Katz & 0.4087\(\pm\)0.0048 & 0.3888\(\pm\)0.0027 \\
+Struct-LR & 0.4801\(\pm\)0.0073 & 0.4598\(\pm\)0.0057 \\
+SVD-LR & 0.4466\(\pm\)0.0180 & 0.4529\(\pm\)0.0202 \\
+node2vec & 0.2676\(\pm\)0.0086 & 0.2878\(\pm\)0.0148 \\
+GAE-dot & 0.3786\(\pm\)0.0247 & 0.2516\(\pm\)0.0577 \\
+GAE-LR & 0.3863\(\pm\)0.0274 & 0.2740\(\pm\)0.0584 \\
+GAE+Struct & 0.4857\(\pm\)0.0171 & 0.4736\(\pm\)0.0150 \\
+Refined-GAE & 0.4132\(\pm\)0.0174 & 0.3639\(\pm\)0.0136 \\
+OCN & 0.3950\(\pm\)0.0154 & 0.4352\(\pm\)0.0214 \\
+\bottomrule
+\end{tabular}
+\end{table}

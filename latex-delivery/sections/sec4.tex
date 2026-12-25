@@ -1,0 +1,133 @@
+\section{链路预测方法}
+
+
+\input{tables/tab-1}
+\FloatBarrier
+
+
+表~\ref{tab:1} 概括了 14 种方法所利用的网络信息。比较单项启发式指标及其组合，可以考察邻居加权与路径长度的作用。图嵌入和图神经网络的比较侧重于用户表示的学习方式。Struct-LR 和 GAE+Struct 采用相同的三项结构特征，两者的性能差异反映了加入 GAE 节点表示后的变化。
+
+
+\subsection{启发式指标及其组合}
+
+
+记观测图的邻接矩阵为 A，用户 u 的邻居集合为 N(u)，其度数为 \(d_u\)，度矩阵为 D。偏好依附指数、共同邻居指数 \cite{ref8} 和资源分配指数 \cite{ref19} 分别定义为
+
+
+\begin{equation}
+\begin{aligned}
+s_{\mathrm{PA}}(u,v)&=d_u d_v,\\
+s_{\mathrm{CN}}(u,v)&=|N(u)\cap N(v)|=(A^2)_{uv},\\
+s_{\mathrm{RA}}(u,v)&=\sum_{w\in N(u)\cap N(v)}\frac{1}{d_w}.
+\end{aligned}
+\end{equation}
+
+
+CN 和 RA 对没有共同邻居的用户对均赋零分。当共同邻居数相同时，RA 仍可通过共同邻居的度数区分候选关系。例如，在均只有一名共同好友的两对用户中，RA 将共同好友度数较小的一对排在前面。
+
+
+即使两名用户没有共同邻居，双方各自的邻居之间也可能存在连边，从而形成三步路径。L3 对每条三步路径赋予相同权重，L3-norm 则按两个中间节点的度数加权 \cite{ref6}。对于 Katz 指数 \cite{ref4,ref8}，本文仅保留二至四阶游走项。
+
+
+\begin{equation}
+\begin{aligned}
+s_{\mathrm{L3}}&=(A^3)_{uv},\\
+s_{\mathrm{L3\text{-}norm}}&=(AD^{-1/2}AD^{-1/2}A)_{uv},\\
+s_{\mathrm{Katz}}&=\sum_{k=2}^{4}\beta^k(A^k)_{uv},\qquad
+\beta=\frac{0.8}{\max(1,\max_i d_i)}.
+\end{aligned}
+\end{equation}
+
+
+矩阵幂的元素表示相应长度的游走数。由于观测图为无自环简单图，且候选节点互不相邻，连接候选两端的三步游走均为简单路径。计算时将孤立节点对应的逆度数项置零，并仅在候选位置计算稀疏向量内积。
+
+
+\textbf{启发式特征组合（Struct-LR）。} CN、RA 和 L3-norm 分别刻画共同邻居的数量、按度数加权的邻域重叠和双方邻居之间的联系。对这三项得分作对数变换，得到用户对的结构特征向量
+
+
+\begin{equation}
+x_{\mathrm{str}}=\big[\log(1+s_{\mathrm{CN}}),\ \log(1+s_{\mathrm{RA}}),\ \log(1+s_{\mathrm{L3\text{-}norm}})\big].
+\end{equation}
+
+
+将三项结构特征标准化后，使用监督训练集拟合逻辑回归模型，得到 Struct-LR。
+
+
+\subsection{图嵌入方法}
+
+
+\textbf{SVD-LR} 对观测图的邻接矩阵作截断奇异值分解，保留 48 维节点表示。给定用户 u 和 v，将其向量逐元素相乘得到节点对特征，标准化后用于拟合逻辑回归模型。
+
+
+\begin{equation}
+A\approx U\Sigma V^\top,\qquad Z=U\Sigma^{1/2},\qquad x_{uv}=z_u\odot z_v.
+\end{equation}
+
+
+\textbf{node2vec} 通过二阶随机游走生成节点序列，并采用 Skip-gram 学习节点表示 \cite{ref3}。设前一节点为 t，当前节点为 v。对任一邻居 x，转移概率与下式给出的权重成正比，并在 v 的邻居集合内归一化。
+
+
+\begin{equation}
+\alpha_{pq}(t,x)=\begin{cases}
+1/p & x=t,\\
+1 & x\in N(t),\\
+1/q & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+
+每个节点发起 10 次随机游走，游走长度设为 80，上下文窗口大小为 10。Skip-gram 训练 5 轮，每个正样本对应 5 个负样本。孤立用户的游走序列仅含其自身。词表的最小词频设为 0，未进入词表的用户以零向量表示。节点对特征的构造和分类方式与 SVD-LR 相同。64 维表示对应五组偏置参数，128 维表示对应 p = q = 1（表~\ref{tab:A1}）。两个网络的各次划分均以 128 维、p = q = 1 的配置取得最高验证集 AUC。此时，游走在当前节点的邻居中均匀采样。
+
+
+\subsection{图自编码器的节点编码与链路评分}
+
+
+基础 GAE 将每个用户的编号映射为可训练的嵌入向量，以所得矩阵 X 为输入，通过两层图卷积生成节点表示 \cite{ref5}。记加入自环后的度矩阵为 \(\widetilde{D}\)。省略 Dropout 后，编码过程表示为
+
+
+\begin{equation}
+S=\widetilde D^{-1/2}(A+I)\widetilde D^{-1/2},\qquad Z=S\,\mathrm{ReLU}(SXW_1)W_2.
+\end{equation}
+
+
+第一层的 Dropout 概率为 0.15，第二层输出 48 维节点表示。模型以二元交叉熵为损失函数，训练结束后冻结验证集 ROC-AUC 最高时的节点表示。GAE-dot 以向量内积作为链路得分，GAE-LR 则对两端向量的逐元素乘积拟合逻辑回归模型。
+
+
+\begin{equation}
+s_{\mathrm{dot}}=z_u^\top z_v,\qquad s_{\mathrm{LR}}=w^\top(z_u\odot z_v)+b.
+\end{equation}
+
+
+内积对各维度的乘积等权求和，逻辑回归则从监督样本中学习各维度的权重。两种评分方式共享同一组冻结的节点表示。
+
+
+Refined-GAE 参照 Ma 等 \cite{ref11} 的设计，采用正交初始化的节点嵌入、线性图卷积和残差连接，残差系数设为 0.1。预测头为四层多层感知机（Multilayer Perceptron，MLP），输入为两端节点向量的逐元素乘积。
+
+
+\subsection{正交共同邻居方法（OCN）}
+
+
+两名用户的共同邻居与双方各相距一步。Wang 等 \cite{ref18} 提出的 OCN 进一步考察两端用户经多步游走到达同一节点的情形，将邻域重叠从一阶扩展到更高阶。
+
+
+同一节点可能同时出现在一阶和二阶邻域中，造成不同阶重叠特征之间的信息冗余。多步传播还可能使不同用户对的高阶特征趋于相似。OCN 通过正交化减少阶间冗余，并利用归一化缓解过度平滑 \cite{ref18}。
+
+
+本文参照 OCN 的 cn5 配置实现两个分支。节点表示分支进行一层图传播，再将两端节点向量逐元素相乘。结构分支基于 A 和 \(A^{2}\) 构造一阶和二阶重叠特征，按列归一化后，利用训练中更新的内积估计量，从二阶特征中扣除沿一阶特征方向的分量，再次按列归一化。两个分支的得分加权求和，得到最终预测分数。设结构矩阵 C 的行表示候选用户对 e，列表示参与聚合的用户 w。非空列的归一化形式为
+
+
+\begin{equation}
+\widetilde C_{e,w}=\frac{C_{e,w}}{\sum_{e'\in\mathcal C}C_{e',w}}.
+\end{equation}
+
+
+空列的归一化分母设为 1。一阶特征中，列和为 1 的列置零。
+
+
+归一化分母取决于候选集 \(\mathcal{C}\)，同一用户对的得分因而可能随其他候选的加入而变化。验证阶段以预先确定的 Standard、DC 和 DM 三种验证候选集的并集计算归一化统计量。测试阶段将第 5.3 节的五种测试候选集合并去重，统一计算归一化统计量，再分别评价各条件下的排序性能。第 6.4 节考察候选集变化对 OCN 排序的影响。
+
+
+\subsection{节点表示与显式结构特征的融合}
+
+
+GAE+Struct 将两端 GAE 节点向量的逐元素乘积与第 4.1 节的三项结构特征拼接，再拟合逻辑回归模型。主实验中，GAE+Struct、GAE-LR 和 Struct-LR 的输入均经过标准化，正则化参数 C 均为 1。GAE+Struct 与 GAE-LR 共享冻结的节点表示，两者的 AUC 差衡量结构特征带来的增益。GAE+Struct 与 Struct-LR 共享三项结构特征，两者的 AUC 差衡量节点表示带来的增益。

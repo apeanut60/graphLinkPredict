@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{A1}
+\caption{模型的训练设置、超参数搜索范围与选取结果}
+\label{tab:A1}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+模型 & 训练设置与搜索范围 & 选取结果 \\
+\midrule
+node2vec & 64 维时，(p, q) 取 (1, 1)、(0.5, 1)、(1, 0.5)、(2, 0.5) 或 (0.5, 2)。128 维时，(p, q) 取 (1, 1)。孤立用户的游走序列仅含其自身，词表最小词频为 0 & 两个网络的五次划分均选取 128 维，p = q = 1 \\
+GAE & 嵌入维度固定为 48。采用 Adam 优化器，学习率为 0.01，权重衰减为 \(10^{-5}\)。最多训练 80 轮，早停耐心值为 12 轮 & 保留验证集 AUC 最高时的节点表示 \\
+Refined-GAE & 隐藏维度取 128 或 256，学习率为 0.001。最多训练 120 轮，早停耐心值为 15 轮 & Facebook（种子 42）和 LastFM（种子 66）选取 128 维，其余划分均为 256 维 \\
+OCN & 隐藏维度取 64 或 128，图编码器和预测头的学习率分别为 0.004 和 0.002。最多训练 40 轮，早停耐心值为 8 轮 & LastFM（种子 66、123）选取 64 维，其余划分均为 128 维 \\
+\bottomrule
+\end{tabularx}
+\end{table}

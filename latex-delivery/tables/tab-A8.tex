@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{A8}
+\caption{两种困难负采样下的 ROC-AUC（LastFM）}
+\label{tab:A8}
+\begin{tabular}{lcc}
+\toprule
+方法 & Hard-CN & Hard-Path \\
+\midrule
+PA & 0.5512\(\pm\)0.0010 & 0.5363\(\pm\)0.0004 \\
+CN & 0.5864\(\pm\)0.0014 & 0.5750\(\pm\)0.0022 \\
+RA & 0.6036\(\pm\)0.0017 & 0.5909\(\pm\)0.0020 \\
+L3 & 0.6511\(\pm\)0.0045 & 0.5839\(\pm\)0.0011 \\
+L3-norm & 0.6654\(\pm\)0.0042 & 0.6064\(\pm\)0.0013 \\
+Katz & 0.6461\(\pm\)0.0030 & 0.5900\(\pm\)0.0018 \\
+Struct-LR & 0.6633\(\pm\)0.0029 & 0.6096\(\pm\)0.0031 \\
+SVD-LR & 0.6458\(\pm\)0.0033 & 0.5904\(\pm\)0.0031 \\
+node2vec & \textbf{0.6991\(\pm\)0.0084} & 0.6308\(\pm\)0.0035 \\
+GAE-dot & 0.5486\(\pm\)0.0027 & 0.5281\(\pm\)0.0028 \\
+GAE-LR & 0.5525\(\pm\)0.0027 & 0.5320\(\pm\)0.0040 \\
+GAE+Struct & 0.6448\(\pm\)0.0024 & 0.6062\(\pm\)0.0033 \\
+Refined-GAE & 0.5564\(\pm\)0.0021 & 0.5409\(\pm\)0.0015 \\
+OCN & 0.6645\(\pm\)0.0074 & \textbf{0.6329\(\pm\)0.0048} \\
+\bottomrule
+\end{tabular}
+\end{table}

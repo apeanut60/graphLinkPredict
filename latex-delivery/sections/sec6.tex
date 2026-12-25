@@ -1,0 +1,205 @@
+\section{结果分析}
+
+
+\subsection{两类社交网络中的方法排名（H1）}
+
+
+表~\ref{tab:3} 列出 14 种方法在随机负采样下的 ROC-AUC，粗体表示各列最高均值。各次划分的 AUC 和五种评测条件下的平均精度（AP）见附录 A.2 和 A.3。
+
+
+\input{tables/tab-3}
+\FloatBarrier
+
+
+随机负采样下，Facebook 上的 Struct-LR 和 LastFM 上的 node2vec 均在各自网络的五次划分中排名第一。Facebook 上，Struct-LR 的平均 AUC 为 0.9922，比 node2vec 高 0.0088，各次差值为 0.0073--0.0108。LastFM 上，node2vec 的平均 AUC 为 0.9042，比 Struct-LR 高 0.0451，各次差值为 0.0408--0.0504。两种方法的相对排名与 H1 的预期一致。
+
+
+Facebook 上，单项启发式指标中表现最好的 L3-norm（0.9898）与 OCN（0.9900）得分接近，图神经网络方法中排名最高的 GAE+Struct（0.9912）与 Struct-LR 相差 0.0010。LastFM 上，单项启发式指标和图神经网络方法中分别以 Katz（0.8850）和 GAE+Struct（0.8726）表现最好，二者均低于 node2vec。
+
+
+按 AP 排序，Struct-LR 在 Facebook 上仍居首位（0.9916）。在 LastFM 上，node2vec 的平均 AUC 比 GAE+Struct 高 0.0316，而 GAE+Struct 的平均 AP 略高于 node2vec（0.9104 对 0.9100），五次划分中有三次领先。
+
+
+\subsubsection{局部加权与多步联系的作用}
+
+
+在 Facebook 上，CN 和 L3 的平均 AUC 分别为 0.9820 和 0.9821。按中间节点的度数对三步路径加权后，L3-norm 的平均 AUC 提高至 0.9898，五次划分均优于 L3。与将路径长度从两步增加到三步相比，对三步路径加权带来的提升更大。
+
+
+LastFM 上，RA 与 CN 的平均 AUC 仅相差 0.0002。将路径长度由两步扩展至三步，L3 比 CN 平均高出 0.0776，五次划分均占优。进一步结合二至四步游走，Katz 比 L3 高出 0.0384。图嵌入方法也呈现相似趋势，node2vec 相对 SVD-LR 的平均优势由 Facebook 的 0.0026 增至 LastFM 的 0.0426。
+
+
+因此，随机负采样下的总体排名与不同路径信息的判别能力密切相关。以 Facebook 为例，CN 与 L3 的总体 AUC 几乎相同，但在没有共同好友的用户对中，CN 只能给出并列分数，L3 仍可利用三步路径区分候选关系。
+
+
+\FloatBarrier
+\Needspace{18\baselineskip}
+\subsection{邻域重叠和用户度数对方法排名的影响（H2）}
+
+
+\subsubsection{共同邻居分组与总体 AUC 分解}
+
+
+\input{tables/tab-4a}
+\FloatBarrier
+
+
+\textbf{RA 与 node2vec 的组内排名。} Facebook 上，RA 与 node2vec 的总体 AUC 仅相差 0.0009，五次划分中 RA 两次领先。按共同好友数分组后，两者的相对优势随组别变化（表~\ref{tab:4a}）。没有共同好友时，RA 对所有用户对赋零分，组内 AUC 为 0.5000，node2vec 则达到 0.9271。有 1--2 名共同好友时，RA 的平均 AUC 高于 node2vec（0.8849 对 0.8469），该组排名第一的是 OCN（0.8892）。至少有 3 名共同好友时，RA 的平均 AUC 比 node2vec 高 0.2208（0.8748 对 0.6540）。
+
+
+\textbf{无共同邻居组的排序表现。} node2vec 在两个网络的无共同邻居组中均取得最高平均 AUC。该组占 Facebook 测试正例的 2.1\%--2.5\%，占 LastFM 测试正例的 44.9\%--46.4\%。在 LastFM 上，node2vec 在该组的平均 AUC 为 0.8166，排名第二的 Katz 为 0.7549，Struct-LR 为 0.6971。
+
+
+表~\ref{tab:4a} 报告正例和负例均不少于 10 条的组内 AUC。LastFM 上，共同邻居数为 1--2 的组每次划分有 13--20 条负例，至少为 3 的组仅有 0--2 条负例，后者在五次划分中均未达到报告阈值。总体 AUC 分解按实际权重计入全部正负例配对。
+
+
+\input{tables/tab-4b}
+\FloatBarrier
+
+
+图~\ref{fig:decomp} 比较了六种方法的组内贡献和跨组贡献。Facebook 上，各方法的跨组贡献接近。LastFM 上，方法间的差距主要体现在组内贡献上。表~\ref{tab:4b} 列出 RA、Struct-LR 和 node2vec 的分解结果。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{pic/auc_within_between_contribution.pdf}
+\caption{随机负采样下组内与跨组比较对 ROC-AUC 的贡献。按共同邻居数分组。条形右侧依次标出组内贡献和跨组贡献的五次划分均值，两者之和为平均 ROC-AUC 减去 0.5。}
+\label{fig:decomp}
+\end{figure}
+\FloatBarrier
+
+
+Facebook 上，95.99\% 的正负例配对来自不同的共同好友数区间。Struct-LR 相对 node2vec 的平均 AUC 优势为 0.0088，其中约 0.0067 来自跨组比较，0.0021 来自组内比较。RA 相对 node2vec 也有约 0.0067 的跨组优势，但其组内贡献低约 0.0058。两项差异大部分相互抵消，因而 RA 与 node2vec 的总体 AUC 接近。
+
+
+在 LastFM 上，组内配对占比为 45.66\%，远高于 Facebook 的 4.01\%。相较于 Struct-LR，node2vec 的跨组贡献低约 0.0090，组内贡献高约 0.0540，最终在总体 AUC 上领先约 0.0451。
+
+
+\Needspace{20\baselineskip}
+\subsubsection{端点度数相近时的排序}
+
+
+\input{tables/tab-5}
+\FloatBarrier
+
+
+度匹配使正负例的端点度数乘积分布趋于一致。PA 的平均 AUC 在 Facebook 和 LastFM 上分别由随机负采样下的 0.8305 和 0.7905 降至 0.5000（图~\ref{fig:degree}）。Facebook 上，Struct-LR 和 node2vec 的平均 AUC 在 Standard 下分别为 0.9922 和 0.9834，在 DM 下分别为 0.9641 和 0.9668，五次划分中两者的排名均发生反转。OCN 在 DC 和 DM 下的平均 AUC 分别为 0.9829 和 0.9742，两种条件下均在五次划分中位居首位（表~\ref{tab:5}）。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{pic/negative_sampling_comparison.pdf}
+\caption{随机负采样（Standard）、度数校正（DC）与度匹配（DM）下七种方法的 ROC-AUC。点表示五次划分的均值，水平误差线表示均值 \(\pm\) 一个样本标准差，虚线表示随机排序水平（AUC = 0.5）。}
+\label{fig:degree}
+\end{figure}
+\FloatBarrier
+
+
+LastFM 上，node2vec 在 Standard、DC 和 DM 下的平均 AUC 分别为 0.9042、0.9047 和 0.9032，在三种条件的每次划分中均排名第一。GAE-dot 和 Refined-GAE 在 DM 下的平均 AUC 分别降至 0.5260 和 0.4973。在 DC 的测试负例中，Refined-GAE 得分与端点度数乘积的 Spearman 秩相关系数平均为 0.9619，两种评分对这些负例给出的排序高度一致。
+
+
+\subsubsection{共同邻居或最短路径相近时的排序}
+
+
+共同邻居数分组和 Hard-CN 采样分别从两个角度考察邻域重叠的影响。表~\ref{tab:4a} 比较随机候选集中落在同一区间的正负例，Hard-CN 则固定正例的一端，按共同邻居数筛选另一端。Facebook 上，组内配对占比由随机负采样下的约 4.0\% 升至 Hard-CN 下的约 65.8\%。负例的重新选取同时改变了各组的候选构成和配对权重。
+
+
+\input{tables/tab-6}
+\FloatBarrier
+
+
+图~\ref{fig:hard} 所列六种方法在两种困难负采样下的平均 AUC 均低于随机负采样。Facebook 上，RA 与 node2vec 的平均 AUC 在随机负采样下仅相差 0.0009，在 Hard-CN 下则分别为 0.7652 和 0.6222。Hard-CN 下，Facebook 上的 RA 和 LastFM 上的 node2vec（0.6991）在各自网络的五次划分中均排名第一（表~\ref{tab:6}）。Hard-Path 下，OCN 在两个网络上的平均 AUC 均最高。在 Facebook 上，OCN 的平均 AUC 比 RA 高 0.0019，五次划分中 OCN 两次领先，RA 三次领先。在 LastFM 上，OCN 四次排名第一，node2vec 一次排名第一。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{pic/hard_negative_comparison.pdf}
+\caption{随机负采样（Standard）与困难负采样（Hard-CN、Hard-Path）下六种方法的 ROC-AUC。点表示五次划分的均值，水平误差线表示均值 \(\pm\) 一个样本标准差。各条件均保留全部测试正例，困难负例去重后参与全局排序。}
+\label{fig:hard}
+\end{figure}
+\FloatBarrier
+
+
+\textbf{正例覆盖率与负例数量。} 在 Facebook 上，Hard-CN 为 77.69\% 的测试正例匹配到了负例。将两种采样方式的评价范围限定在这批正例上，Struct-LR 的平均 AUC 在 Standard 下为 0.9907，在 Hard-CN 下为 0.6867（表~\ref{tab:A12}）。将 Hard-CN 的正负样本比例进一步调整为与 Standard 相同的 1:1 后，平均 AUC 为 0.6853，与 Standard 仍相差约 0.31。在 LastFM 上，对同一批成功匹配的正例，node2vec 的平均 AUC 也由 Standard 下的 0.9017 降至 Hard-CN 下的 0.6960。
+
+
+\textbf{全局排序与局部配对。} 在 Facebook 的 Hard-CN 测试集上，RA 的全局 AUC 高于 Struct-LR（0.7652 对 0.7399，表~\ref{tab:6}）。将正例限制在成功匹配的子集后，RA 仍然领先（0.7121 对 0.6867，表~\ref{tab:A12}）。对同一批正例，若每条正例仅与共享目标用户的匹配负例比较，排名随之反转。Struct-LR 的平均局部配对准确率为 0.7066，RA 为 0.6678，五次划分中均由 Struct-LR 领先。
+
+
+Facebook 上的两组比较支持 H2。按共同好友数分组时，node2vec 在无共同好友组中优于 RA，而 RA 在另外两组中均优于 node2vec。将随机负例换为度匹配负例时，node2vec 又超过了 Struct-LR。
+
+
+\FloatBarrier
+\Needspace{18\baselineskip}
+\subsection{节点表示与显式结构特征的互补性（H3）}
+
+
+\input{tables/tab-7a}
+\FloatBarrier
+
+
+\textbf{结构特征的增量贡献。} 表~\ref{tab:7a} 比较了随机负采样下不同评分方式的表现。固定 GAE 节点表示，将内积评分换为逻辑回归，Facebook 和 LastFM 上的平均 AUC 分别提高 0.0047 和 0.0039。在逻辑回归中进一步加入 CN、RA 和 L3-norm，平均 AUC 分别提高 0.0350 和 0.1081。两个网络中，加入结构特征带来的增益均大于更换预测头的增益。
+
+
+\textbf{节点表示的增量贡献。} 以 Struct-LR 为基线，加入 GAE 节点表示后，Facebook 上的平均 AUC 下降 0.0010，LastFM 上则提高 0.0135。五次划分中，Facebook 上的差值均为负，LastFM 上均为正。表~\ref{tab:7b} 将比较扩展至全部五种测试条件。
+
+
+\input{tables/tab-7b}
+\FloatBarrier
+
+
+表~\ref{tab:7b} 中，“加结构”和“加表示”分别为 GAE+Struct 相对 GAE-LR 和 Struct-LR 的平均 AUC 配对差。每项配对差在五次划分中均保持同一符号。三个模型的逻辑回归正则化参数均为 C = 1。
+
+
+在全部十种组合中，GAE+Struct 的平均 AUC 均高于 GAE-LR。其中，Facebook 的 DC、DM、Hard-CN 和 Hard-Path 以及 LastFM 的 Standard 共五种组合下，GAE+Struct 也优于 Struct-LR，符合 H3 的预期。以 LastFM 为例，测试负例由随机抽样改为度匹配后，加入 GAE 节点表示带来的平均 AUC 变化由 +0.0135 转为 -0.0639。
+
+
+\FloatBarrier
+\subsection{节点表示、模型组件与负采样的对照实验}
+
+
+以下对照实验采用随机种子 42、66 和 328 对应的三次划分，分别考察节点表示的来源、OCN 的结构特征处理方式和 GAE 的训练负例分布。
+
+
+\textbf{不同节点表示的增量贡献。} 将冻结的 node2vec、GAE 和 Refined-GAE 表示分别与三项结构特征拼接，并根据验证集 AUC 从 0.01、0.1、1 和 10 中选择逻辑回归的正则化参数 C。图~\ref{fig:fusion} 给出各融合模型相对于本组结构特征基线的平均 AUC 增量。在随机负采样下，加入 node2vec 表示使 Facebook 和 LastFM 上的平均 AUC 分别提高约 0.0026 和 0.0574。在 LastFM 的 DM 和 Hard-CN 条件下，加入 node2vec 表示仍有增益，而加入 GAE 或 Refined-GAE 表示均使平均 AUC 下降。两种度数控制条件下，node2vec 在 LastFM 上的平均增益分别约为 0.0768（DC）和 0.0709（DM）。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{pic/embedding_incremental_gain.pdf}
+\caption{不同节点表示对链路预测的增量贡献。各点表示融合模型与结构特征基线的 AUC 之差在三次划分中的均值。零线右侧表示加入节点表示后 AUC 提高。}
+\label{fig:fusion}
+\end{figure}
+\FloatBarrier
+
+
+\textbf{OCN 的正交化与列归一化。} 在每次划分中，采用完整模型选定的隐藏维度，分别移除正交化、列归一化或同时移除两项处理。四种配置分别根据验证集 AUC 确定早停轮次。
+
+
+\input{tables/tab-8}
+\FloatBarrier
+
+
+随机负采样下，Facebook 上四种配置的平均 AUC 极差为 0.0008。LastFM 上，仅保留正交化的配置取得最高平均 AUC，比完整模型高 0.0201（表~\ref{tab:8}、图~\ref{fig:ocn}）。在 Facebook 上将测试负例换为 Hard-CN 后，仅保留列归一化时的平均 AUC 为 0.7424，高于完整模型的 0.7341 和同时移除两项处理时的 0.6557。
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{pic/ocn_factorial_ablation.pdf}
+\caption{随机负采样下 OCN 正交化与列归一化的消融结果。各点表示三次划分的平均 ROC-AUC。两个子图采用不同的横轴范围。}
+\label{fig:ocn}
+\end{figure}
+\FloatBarrier
+
+
+\textbf{OCN 的归一化候选集。} 固定模型参数和 Standard 测试用户对，将计算归一化统计量的候选集从 Standard 与 DC 的并集扩展至全部五种候选集的并集。在 Facebook 上，三次划分的 AUC 绝对变化均小于 0.001，但两次排序的前 100 名中仅有 12--22 对用户重合。LastFM 上的重合数为 38--56 对（表~\ref{tab:A13}）。候选集的变化对 Facebook 整体 AUC 影响很小，却明显改变了排名靠前的候选关系。
+
+
+\textbf{GAE 的训练负例。} 在 LastFM 上固定 DC 和 DM 测试集，分别采用随机负采样、度数校正和度匹配生成训练负例。三种训练设置均以随机负采样下的验证集 AUC 确定早停轮次。表~\ref{tab:9} 列出 GAE-dot 在两个测试集上的平均 AUC。
+
+
+\input{tables/tab-9}
+\FloatBarrier
+
+
+将训练负例由随机抽样改为度匹配后，GAE-dot 在 DC 和 DM 测试集上的平均 AUC 分别由 0.5047 和 0.5275 提高至 0.7490 和 0.7499。采用度数校正生成训练负例时，两项得分分别为 0.5404 和 0.4930。在相同的三次划分中，采用度匹配训练的 Refined-GAE 在 DC 和 DM 测试集上的平均 AUC 分别约为 0.571 和 0.562，均低于采用度匹配训练的 GAE-dot。

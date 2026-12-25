@@ -1,0 +1,85 @@
+% !TEX program = xelatex
+\documentclass[coursedesign]{ahu_report}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{needspace}
+\setbgopacity{0.4}
+\ExplSyntaxOn
+\cs_new:Npn \ahuHeadTop { \mark_use_top:nn { page } { 2e-left } }
+\ExplSyntaxOff
+\ihead{\zihao{-5}\fangsong\ahuHeadTop}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\theHtable}{\arabic{table}}
+\makeatletter
+\setlength{\@fpsep}{12pt}
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{4pt}
+
+\title{社交网络链路预测中的方法比较研究}
+\subtitle{启发式方法、图嵌入与图神经网络}
+\course{机器学习课程报告}
+\academy{大数据与统计学院}
+\major{大数据技术与工程}
+\grade{研一}
+\stuid{W326221110、W326221130}
+\name{高家旋、姚友涛}
+
+\begin{document}
+\makeahutitle
+\begingroup
+\small
+\makeatletter
+\setlength{\parskip}{0pt}
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{0.35em \@plus\p@}%
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\makeatother
+\tableofcontents
+\endgroup
+\markboth{摘要}{摘要}
+\newpage
+
+\input{sections/abstract}
+
+\input{sections/sec1}
+\input{sections/sec2}
+\input{sections/sec3}
+\input{sections/sec4}
+\input{sections/sec5}
+\input{sections/sec6}
+\input{sections/sec7}
+\input{sections/sec8}
+
+\FloatBarrier
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\markboth{参考文献}{参考文献}
+\input{refs}
+
+\FloatBarrier
+\input{sections/appendix}
+
+\end{document}

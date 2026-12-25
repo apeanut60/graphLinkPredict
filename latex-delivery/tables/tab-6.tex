@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{6}
+\caption{两类困难负采样下 14 种方法的平均 AUC}
+\label{tab:6}
+\small
+\begin{tabular}{lcccc}
+\toprule
+方法 & \multicolumn{2}{c}{Hard-CN} & \multicolumn{2}{c}{Hard-Path} \\
+ & Facebook & LastFM & Facebook & LastFM \\
+\midrule
+PA & 0.6598 & 0.5512 & 0.5776 & 0.5363 \\
+CN & 0.6986 & 0.5864 & 0.8057 & 0.5750 \\
+RA & \textbf{0.7652} & 0.6036 & 0.8602 & 0.5909 \\
+L3 & 0.6651 & 0.6511 & 0.7178 & 0.5839 \\
+L3-norm & 0.6970 & 0.6654 & 0.7853 & 0.6064 \\
+Katz & 0.6959 & 0.6461 & 0.7972 & 0.5900 \\
+Struct-LR & 0.7399 & 0.6633 & 0.8339 & 0.6096 \\
+SVD-LR & 0.7164 & 0.6458 & 0.8284 & 0.5904 \\
+node2vec & 0.6222 & \textbf{0.6991} & 0.7821 & 0.6308 \\
+GAE-dot & 0.6683 & 0.5486 & 0.6765 & 0.5281 \\
+GAE-LR & 0.6748 & 0.5525 & 0.6931 & 0.5320 \\
+GAE+Struct & 0.7434 & 0.6448 & 0.8411 & 0.6062 \\
+Refined-GAE & 0.7019 & 0.5564 & 0.7949 & 0.5409 \\
+OCN & 0.7358 & 0.6645 & \textbf{0.8620} & \textbf{0.6329} \\
+\bottomrule
+\end{tabular}
+\end{table}

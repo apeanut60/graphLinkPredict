@@ -1,0 +1,37 @@
+\section{问题定义}
+
+
+Facebook 的好友关系和 LastFM 的相互关注关系均具有对称性。两个网络中的静态关系补全因而可以统一表述为无序用户对的排序问题。
+
+
+\textbf{任务定义。} 在同一网络快照中隐藏部分已知关系，依据其余可观测的连接为候选用户对打分，使隐藏的已知关系尽可能排在未记录的关系之前 \cite{ref2,ref15}。预测未来新增关系时，观测边与目标边则来自不同时间段 \cite{ref8,ref9}。
+
+
+\textbf{观测图。} 设 G = (V, E) 为无向无权简单图。V 中的节点代表用户，E 中的边分别代表 Facebook 的好友关系或 LastFM 的相互关注关系。将已知边划分为结构边、监督训练正边、验证正边和测试正边四个互不相交的集合，仅以结构边构造观测图。
+
+
+\begin{equation}
+E=E_{\mathrm{str}}\ \dot{\cup}\ E_{\mathrm{sup}}\ \dot{\cup}\ E_{\mathrm{val}}\ \dot{\cup}\ E_{\mathrm{test}},\qquad G_{\mathrm{obs}}=(V,E_{\mathrm{str}}).
+\end{equation}
+
+
+\textbf{候选用户对与标签。} 设 \(\Omega\) 为所有由两名不同用户组成的无序对的集合。预留的测试边构成正例集 P，从完整数据中未记录直接关系的用户对中抽取负例集 N。两者的并集构成测试候选集。主实验在每次划分中固定 P，改变 N 的选取规则。
+
+
+\begin{equation}
+\begin{aligned}
+&\Omega=\{\{u,v\}:u,v\in V,\ u\ne v\},\quad P=E_{\mathrm{test}},\\
+&N\subseteq\Omega\setminus E,\quad \mathcal C_{\mathrm{test}}=P\cup N\subseteq\Omega\setminus E_{\mathrm{str}}.
+\end{aligned}
+\end{equation}
+
+
+\textbf{评分与排序。} 每种方法对候选用户对 (u, v) 输出实值分数。监督训练边用于拟合模型，验证边用于选择超参数，测试边用于评价排序。三类边均从观测图中移除，以避免目标边参与自身结构特征的计算。OCN 的得分还取决于归一化所用的候选集 \(\mathcal{C}\)（第 4.4 节）。
+
+
+\begin{equation}
+s(u,v)=f(u,v,G_{\mathrm{obs}}),\qquad s_{\mathrm{OCN}}(u,v)=f_{\theta}(u,v,G_{\mathrm{obs}},\mathcal C).
+\end{equation}
+
+
+全局排序将每条测试正例与测试集中的全部负例比较。局部排序固定正例的一端作为目标用户，将这条正例与共享该用户的匹配负例比较。

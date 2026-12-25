@@ -1,0 +1,307 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{ahu_report}[2025/12/07 Anhui University Experiment Report Class]
+
+% =========================================================
+% 1. 选项定义
+% =========================================================
+\newif\if@firstpagebg
+\@firstpagebgtrue % 默认开启第一页背景
+
+\newif\if@enablebg % 全局背景开关
+\@enablebgtrue
+
+\newif\if@coursedesign
+\@coursedesignfalse % 默认是实验报告
+
+\DeclareOption{nofirstpagebg}{\@firstpagebgfalse}
+\DeclareOption{nobg}{\@enablebgfalse} % 关闭背景选项
+\DeclareOption{experiment}{\@coursedesignfalse}
+\DeclareOption{coursedesign}{%
+  \@coursedesigntrue
+  % \@firstpagebgfalse % 课设报告默认不显示第一页背景
+}
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+\ProcessOptions\relax
+
+\LoadClass[a4paper]{article}
+
+% =========================================================
+% 2. 宏包加载 (补全了之前遗漏的常用包)
+% =========================================================
+\RequirePackage{iftex}
+\ifXeTeX
+  \RequirePackage[fontset=mac,zihao={-4},heading=true]{ctex}
+\else
+  \RequirePackage[fontset=windows,zihao={-4},heading=true]{ctex}
+\fi
+\RequirePackage{setspace}
+\RequirePackage{graphicx}
+\RequirePackage{listings}
+\RequirePackage[table]{xcolor}
+\RequirePackage{amsmath}
+\RequirePackage{booktabs}
+\RequirePackage{pdflscape} % 之前漏了这个
+\RequirePackage{float}     % 之前漏了这个
+\RequirePackage{subfigure} % 【关键修复】之前漏了导致 \subfigure 报错
+\RequirePackage{wrapfig}   % 之前漏了这个
+\RequirePackage{caption}   % 之前漏了这个
+\RequirePackage{geometry}
+\RequirePackage{tikz}
+\RequirePackage{hyperref}
+
+% 使用 scrlayer-scrpage 替代 fancyhdr (更稳健的背景支持)
+\RequirePackage{scrlayer-scrpage}
+
+% =========================================================
+% 2.5 代码高亮设置 (listings)
+% =========================================================
+% C语言默认样式
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{gray},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    escapeinside={\%*}{*)},
+    morekeywords={sbit, code, interrupt, using}
+}
+
+% Python语言样式定义
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{gray},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    escapeinside={\#*}{*)},
+    morekeywords={self, True, False, None, as, with, yield, async, await, lambda}
+}
+
+% =========================================================
+% 3. 页面设置
+% =========================================================
+\hypersetup{hidelinks}
+
+% 【修复 head height 警告】增加 headheight 设置
+\geometry{left=3.17cm, right=3.17cm, top=2.54cm, bottom=2.54cm, headheight=22pt}
+
+\ifXeTeX
+  \setmainfont{Times New Roman}[
+    BoldFont = Times New Roman Bold,
+    ItalicFont = Times New Roman Italic,
+    BoldItalicFont = Times New Roman Bold Italic
+  ]
+  \setCJKmainfont{FangSong_GB2312}[AutoFakeBold=2.5]
+  \setCJKfamilyfont{zhfs}{FangSong_GB2312}[AutoFakeBold=2.5]
+  \setCJKfamilyfont{zhhei}{Heiti SC Medium}[AutoFakeBold=2]
+  \setCJKsansfont{Heiti SC Medium}[AutoFakeBold=2]
+  \RenewDocumentCommand{\fangsong}{}{\CJKfamily{zhfs}}
+  \RenewDocumentCommand{\heiti}{}{\CJKfamily{zhhei}}
+  \newCJKfontfamily\HWST{Songti SC}[AutoFakeBold]
+\else
+  % pdfLaTeX 不能直接调用 Times New Roman 与本机仿宋，正文退回仿宋族和西文衬线体。
+  \AtBeginDocument{\fangsong}
+  \newcommand{\HWST}{\songti}
+\fi
+% 正文中文用仿宋，各级标题用黑体。
+\ctexset{
+  section/format       = \heiti\zihao{4}\raggedright,
+  subsection/format    = \heiti\zihao{-4}\raggedright,
+  subsubsection/format = \heiti\zihao{-4}\raggedright,
+  paragraph/format     = \heiti\zihao{-4}\raggedright,
+  subparagraph/format  = \heiti\zihao{-4}\raggedright
+}
+\DeclareCaptionFont{heiti}{\heiti}
+\captionsetup{font={small,heiti}, labelfont={small,heiti}}
+\let\ahu@l@section\l@section
+\renewcommand*{\l@section}[2]{\ahu@l@section{{\heiti #1}}{#2}}
+\let\ahu@l@subsection\l@subsection
+\renewcommand*{\l@subsection}[2]{\ahu@l@subsection{{\heiti #1}}{#2}}
+\let\ahu@l@subsubsection\l@subsubsection
+\renewcommand*{\l@subsubsection}[2]{\ahu@l@subsubsection{{\heiti #1}}{#2}}
+\AtBeginDocument{\fangsong}
+\graphicspath{{logo/}{pic/}}
+
+% =========================================================
+% 4. 背景绘制核心逻辑 (scrlayer 方案)
+% =========================================================
+\newcommand{\@bgopacity}{1.0}
+\newcommand{\setbgopacity}[1]{\renewcommand{\@bgopacity}{#1}}
+
+% 定义图层：report.background
+\DeclareNewLayer[
+    background,     % 位于内容下方
+    mode=picture,   % 使用 picture 模式定位
+    contents={%
+      \if@enablebg
+        % 逻辑控制：第一页开关
+        \if@firstpagebg
+            \ahu@drawbgcontent % 允许第一页：直接画
+        \else
+            \ifnum\value{page}>1
+                \ahu@drawbgcontent % 禁止第一页：页码>1才画
+            \fi
+        \fi
+      \fi
+    }
+]{report.background}
+
+% 具体的绘图内容 (图片 + 蒙版)
+\newcommand{\ahu@drawbgcontent}{%
+    % 1. 放置背景图 (使用 put(0,0) 绝对定位)
+    \put(0,0){%
+        \parbox[b][\paperheight]{\paperwidth}{%
+            \vfill
+            \centering
+            % 强制图片填满页面
+            \includegraphics[width=\paperwidth,height=\paperheight]{background/backgroundwps}%
+            \vfill
+        }%
+    }%
+    % 2. 放置白色蒙版 (使用 TikZ 绝对坐标)
+    \put(0,0){%
+        \begin{tikzpicture}[overlay]
+             \pgfmathsetmacro{\@maskopacity}{1 - \@bgopacity}
+             % 从(0,0)到(纸宽,纸高)画一个半透明白矩形
+             \fill[white, opacity=\@maskopacity] (0,0) rectangle (\paperwidth, \paperheight);
+        \end{tikzpicture}%
+    }%
+}
+
+% 将背景层添加到 scrlayer-scrpage 管理的样式中
+\AddLayersToPageStyle{scrheadings}{report.background}
+\AddLayersToPageStyle{plain.scrheadings}{report.background}
+
+% =========================================================
+% 5. 页眉页脚设置 (scrlayer-scrpage 语法)
+% =========================================================
+\clearpairofpagestyles
+
+% 强制页眉页脚不使用斜体
+\setkomafont{pageheadfoot}{\normalfont}
+
+% 设置页脚
+\cfoot{\thepage}
+
+% 设置页眉线
+\KOMAoptions{headsepline=0.4pt}
+
+\if@coursedesign
+  % 课设报告模式：左上角显示章节标题
+  \automark[section]{section}
+  \ihead{\zihao{-5}\fangsong\headmark}
+\else
+  % 实验报告模式：居中显示学院和报告类型
+  \chead{\zihao{-5}\songti 安徽大学电子信息工程学院\quad 实验报告}
+\fi
+
+% =========================================================
+% 6. 变量与标题页
+% =========================================================
+% 变量定义
+\newcommand{\@course}{微机原理}
+\newcommand{\course}[1]{\renewcommand{\@course}{#1}}
+\newcommand{\@subtitle}{}
+\newcommand{\subtitle}[1]{\renewcommand{\@subtitle}{#1}}
+\newcommand{\@stuid}{}
+\newcommand{\stuid}[1]{\renewcommand{\@stuid}{#1}}
+\newcommand{\@major}{}
+\newcommand{\major}[1]{\renewcommand{\@major}{#1}}
+\newcommand{\@name}{}
+\newcommand{\name}[1]{\renewcommand{\@name}{#1}}
+\newcommand{\@expdate}{}
+\newcommand{\expdate}[1]{\renewcommand{\@expdate}{#1}}
+\newcommand{\@grade}{}
+\newcommand{\grade}[1]{\renewcommand{\@grade}{#1}}
+\newcommand{\@academy}{电子信息工程学院}
+\newcommand{\academy}[1]{\renewcommand{\@academy}{#1}}
+
+% 标题页命令
+\newcommand{\makeahutitle}{
+  \if@coursedesign
+    % --- 课设报告封面 ---
+    \begin{titlepage}
+       \centering
+       \vspace*{20pt}
+       % 确保 logo 存在，否则用文字代替
+       \IfFileExists{logo/ahu.png}{\includegraphics[width=1\linewidth]{logo/ahu.png}}{%
+         \IfFileExists{logo/ahu.jpg}{\includegraphics[width=1\linewidth]{logo/ahu.jpg}}{%
+            \IfFileExists{logo/ahu.pdf}{\includegraphics[width=1\linewidth]{logo/ahu.pdf}}{%
+               \IfFileExists{logo/ahu.bmp}{\includegraphics[width=1\linewidth]{logo/ahu.bmp}}{%
+                  {\zihao{1}\bfseries 安徽大学}
+               }%
+            }%
+         }%
+       }\\[4cm]
+       
+       {\zihao{2} \heiti \@title }
+       \\[1.2cm]
+       {\zihao{3} \heiti \@subtitle }
+       \\[1.6cm]
+       {\zihao{2} \heiti \@course }\\[3.2cm]
+       
+       % 内部定义的辅助命令
+       \newcommand{\ahu@reportinfo}[2]{%
+          \large\makebox[4em]{\textsf{##1}}\quad\underline{\makebox[15em]{##2}}%
+       }
+       
+       \ahu@reportinfo{\zihao{-2}\fangsong 学\hspace{\fill}院}{\zihao{-2}\fangsong \@academy}\\[10pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 专\hspace{\fill}业}{\zihao{-2}\fangsong \@major}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 年\hspace{\fill}级}{\zihao{-2} \fangsong \@grade}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 学\hspace{\fill}号}{\zihao{-2}\fangsong \@stuid}\\[8pt]
+       \ahu@reportinfo{\zihao{-2}\fangsong 姓\hspace{\fill}名}{\zihao{-2}\fangsong \@name}\\
+       \vspace*{\fill}
+    \end{titlepage}
+  \else
+    % --- 实验报告封面 ---
+    \begin{center}
+      {\HWST\zihao{-1}\bfseries 安徽大学电子信息工程学院}\\[8pt]
+      \makebox[\linewidth][c]{%
+        \underline{\HWST\zihao{-1}\bfseries \@course}%
+        {\HWST\zihao{-1}\bfseries 实验报告}%
+      }\\[8pt]
+    \end{center}
+  
+    \songti
+    \begin{center}
+      \vspace{6pt}
+      \begin{tabular}{@{}c@{}c@{}c@{}}
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 学号\underline{\HWST\zihao{5} \@stuid}} &
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 专业\underline{\HWST\zihao{5} \@major}} &
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 姓名\underline{\HWST\zihao{5} \@name}} \\\vspace{6pt}
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 实验日期\underline{\HWST\zihao{5} \@expdate}} &
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 实验成绩\underline{\HWST\zihao{5} \phantom{空格}}} &
+        \makebox[0.33\textwidth][c]{\zihao{5}\songti 教师签字\underline{\HWST\zihao{5} \phantom{空格}}} \\
+      \end{tabular}
+    \end{center}
+  \fi
+}

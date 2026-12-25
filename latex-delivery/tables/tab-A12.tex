@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{A12}
+\caption{固定正例子集后五种方法在 Standard 和 Hard-CN 下的平均 ROC-AUC}
+\label{tab:A12}
+\small
+\begin{tabular}{lcccc}
+\toprule
+方法 & \multicolumn{2}{c}{Facebook} & \multicolumn{2}{c}{LastFM} \\
+ & Standard & Hard-CN & Standard & Hard-CN \\
+\midrule
+Struct-LR & \textbf{0.9907} & 0.6867 & 0.8536 & 0.6508 \\
+RA & 0.9806 & \textbf{0.7121} & 0.7606 & 0.5894 \\
+OCN & 0.9883 & 0.7020 & 0.8547 & 0.6545 \\
+node2vec & 0.9844 & 0.6252 & \textbf{0.9017} & \textbf{0.6960} \\
+CN & 0.9781 & 0.6517 & 0.7604 & 0.5713 \\
+\bottomrule
+\end{tabular}
+\end{table}

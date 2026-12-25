@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{7a}
+\caption{随机负采样下节点表示、结构特征及融合模型的平均 AUC}
+\label{tab:7a}
+\begin{tabular}{lcc}
+\toprule
+方法或 AUC 差值 & Facebook & LastFM Asia \\
+\midrule
+GAE-dot & 0.9515 & 0.7607 \\
+GAE-LR & 0.9562 & 0.7645 \\
+Struct-LR & 0.9922 & 0.8591 \\
+GAE+Struct & 0.9912 & 0.8726 \\
+GAE+Struct 相对 GAE-LR & +0.0350 & +0.1081 \\
+GAE+Struct 相对 Struct-LR & -0.0010 & +0.0135 \\
+\bottomrule
+\end{tabular}
+\end{table}

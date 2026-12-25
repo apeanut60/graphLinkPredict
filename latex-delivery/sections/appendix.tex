@@ -1,0 +1,99 @@
+\appendix
+\setcounter{section}{1}
+\renewcommand{\thesection}{A}
+\renewcommand{\thesubsection}{A.\arabic{subsection}}
+\phantomsection
+\section*{附录 A\quad 实验设置与补充结果}
+\addcontentsline{toc}{section}{\texorpdfstring{附录 A\quad 实验设置与补充结果}{附录 A 实验设置与补充结果}}
+\markboth{附录 A\quad 实验设置与补充结果}{附录 A\quad 实验设置与补充结果}
+
+
+\FloatBarrier
+
+\subsection{模型训练与超参数选择}
+
+
+表~\ref{tab:A1} 列出各模型的训练设置、超参数搜索范围及各次划分按验证集 AUC 选取的配置。Refined-GAE 参照 Ma 等 \cite{ref11} 的设计，OCN 采用 Wang 等 \cite{ref18} 的 cn5 配置，正交化所用的内积估计量在训练过程中更新。
+
+
+\input{tables/tab-A1}
+
+
+\textbf{实验环境。} 所有实验均在 CPU 上运行，使用 Python 3.11.18、PyTorch 2.15.0 和 NumPy 2.4.6。
+
+
+表~\ref{tab:A2}--\ref{tab:A5} 和表~\ref{tab:A7}--\ref{tab:A10} 报告五次划分的均值 \(\pm\) 样本标准差，表~\ref{tab:A6} 和表~\ref{tab:A11} 按随机种子列出每次划分的结果。粗体标出各列最高值。
+
+
+\FloatBarrier
+
+\subsection{Facebook 好友网络上的方法比较}
+
+
+随机负采样下，Struct-LR 在五次划分中均取得最高 ROC-AUC（表~\ref{tab:A6}）。按最短路径筛选负例时，OCN 的平均 ROC-AUC 最高（0.8620），RA 的平均 AP 最高（0.5324），见表~\ref{tab:A3} 和表~\ref{tab:A5}。
+
+
+\input{tables/tab-A2}
+
+
+\input{tables/tab-A3}
+
+
+\input{tables/tab-A4}
+
+
+\input{tables/tab-A5}
+
+
+\input{tables/tab-A6}
+
+
+\FloatBarrier
+
+\subsection{LastFM Asia 相互关注网络上的方法比较}
+
+
+随机负采样下，node2vec 在五次划分中均取得最高 ROC-AUC（表~\ref{tab:A11}）。按表~\ref{tab:A11} 的种子顺序，GAE+Struct 相对于 node2vec 的 AP 差值依次约为 +0.00223、+0.00455、+0.00669、-0.00151 和 -0.01007，平均 AP 见表~\ref{tab:A9}。按共同邻居数和最短路径长度筛选负例时，平均 ROC-AUC 最高的方法分别为 node2vec 和 OCN，平均 AP 最高的方法均为 RA（表~\ref{tab:A8}、表~\ref{tab:A10}）。
+
+
+\input{tables/tab-A7}
+
+
+\input{tables/tab-A8}
+
+
+\input{tables/tab-A9}
+
+
+\input{tables/tab-A10}
+
+
+\input{tables/tab-A11}
+
+
+\FloatBarrier
+
+\subsection{固定正例子集后不同负采样方法的比较}
+
+
+每次划分均选取在 Hard-CN 下至少匹配到一条负例的测试正例。对同一批正例，Standard 均匀抽取等量负例，Hard-CN 使用去重后的全部匹配负例。表~\ref{tab:A12} 报告五次划分的平均 ROC-AUC。第 6.2.3 节另报告 Facebook 上将 Hard-CN 正负样本比例调整为 1:1 后的结果。
+
+
+\input{tables/tab-A12}
+
+
+在 Facebook 上，Struct-LR 在 Standard 下的平均 ROC-AUC 最高（0.9907），RA 在 Hard-CN 下最高（0.7121）。在 LastFM 上，node2vec 在两种条件下均排名第一。
+
+
+\FloatBarrier
+
+\subsection{归一化候选集对 OCN 排序的影响}
+
+
+表~\ref{tab:A13} 比较了两种归一化设置下 OCN 的排序结果。固定模型参数和 Standard 测试用户对，分别以 Standard 与 DC 候选集的并集（集合 A）和全部五种候选集的并集（集合 B）计算归一化统计量。对每个测试用户对，计算两种设置下 OCN 原始得分之差的绝对值，取其中的最大值作为最大分差。前 100 名重合率为两次排序中共同进入前 100 名的用户对数除以 100。
+
+
+\input{tables/tab-A13}
+
+
+Facebook 上，三次划分中两种设置的 AUC 绝对差均小于 0.001，前 100 名重合率为 12\%--22\%。LastFM 上，以集合 B 归一化时的 AUC 在三次划分中均低于集合 A 对应的结果，前 100 名重合率为 38\%--56\%。

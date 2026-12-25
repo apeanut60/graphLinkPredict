@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{2b}
+\caption{五种评测条件下的负例构造方法}
+\label{tab:2b}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+评测条件 & 负例构造方法 & 主要考察因素 \\
+\midrule
+随机采样（Standard） & 从未连接用户对中均匀抽样 & 随机负例下的总体排序性能 \\
+度数校正（DC） & 按与观测度数成正比的概率抽取端点 & 高度数用户在负例中的占比 \\
+度匹配（DM） & 为每条正例匹配两端度数相近的负例，不区分端点顺序 & 两端度数相近时的判别能力 \\
+共同邻居筛选（Hard-CN） & 固定一个端点，按共同邻居数分组选择另一端 & 邻域重叠程度相近时的排序性能 \\
+最短路径筛选（Hard-Path） & 固定一个端点，按最短路径长度分组选择另一端 & 网络距离相近时的排序性能 \\
+\bottomrule
+\end{tabularx}
+\end{table}

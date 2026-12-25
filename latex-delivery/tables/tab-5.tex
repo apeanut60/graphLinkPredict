@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{5}
+\caption{度数校正与度匹配下 14 种方法的平均 AUC}
+\label{tab:5}
+\small
+\begin{tabular}{lcccc}
+\toprule
+方法 & \multicolumn{2}{c}{DC} & \multicolumn{2}{c}{DM} \\
+ & Facebook & LastFM & Facebook & LastFM \\
+\midrule
+PA & 0.5378 & 0.4407 & 0.5000 & 0.5000 \\
+CN & 0.9645 & 0.7551 & 0.9514 & 0.7573 \\
+RA & 0.9744 & 0.7575 & 0.9643 & 0.7592 \\
+L3 & 0.9461 & 0.8060 & 0.9285 & 0.8117 \\
+L3-norm & 0.9669 & 0.8123 & 0.9517 & 0.8171 \\
+Katz & 0.9690 & 0.8251 & 0.9554 & 0.8335 \\
+Struct-LR & 0.9766 & 0.8260 & 0.9641 & 0.8307 \\
+SVD-LR & 0.9679 & 0.7986 & 0.9586 & 0.8104 \\
+node2vec & 0.9755 & \textbf{0.9047} & 0.9668 & \textbf{0.9032} \\
+GAE-dot & 0.9065 & 0.5016 & 0.8884 & 0.5260 \\
+GAE-LR & 0.9183 & 0.5092 & 0.8975 & 0.5296 \\
+GAE+Struct & 0.9783 & 0.7593 & 0.9668 & 0.7668 \\
+Refined-GAE & 0.9725 & 0.4700 & 0.9607 & 0.4973 \\
+OCN & \textbf{0.9829} & 0.8255 & \textbf{0.9742} & 0.8298 \\
+\bottomrule
+\end{tabular}
+\end{table}

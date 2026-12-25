@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{4b}
+\caption{随机负采样下组内与跨组比较对总体 AUC 的贡献}
+\label{tab:4b}
+\begin{tabular}{lccc}
+\toprule
+网络与方法 & 组内贡献 & 跨组贡献 & 总体 AUC \\
+\midrule
+Facebook · RA & 0.0072 & 0.4771 & 0.9843 \\
+Facebook · Struct-LR & 0.0151 & 0.4771 & 0.9922 \\
+Facebook · node2vec & 0.0130 & 0.4704 & 0.9834 \\
+LastFM · RA & 0.0005 & 0.2687 & 0.7692 \\
+LastFM · Struct-LR & 0.0901 & 0.2690 & 0.8591 \\
+LastFM · node2vec & 0.1442 & 0.2600 & 0.9042 \\
+\bottomrule
+\end{tabular}
+\end{table}
