@@ -1,0 +1,29 @@
+\contentsline {section}{\numberline {1}引言}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}研究背景}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}研究假设与贡献}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}相关工作}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}启发式链路预测}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}基于学习的方法}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}评测协议}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}问题定义}{5}{section.3}%
+\contentsline {section}{\numberline {4}方法}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}启发式方法}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}浅层表示与 node2vec}{6}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}图自编码器及其适配对照}{6}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}OCN 适配实现}{7}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}结构特征对照}{7}{subsection.4.5}%
+\contentsline {section}{\numberline {5}实验设计}{7}{section.5}%
+\contentsline {subsection}{\numberline {5.1}数据集}{7}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}划分、训练与重复}{8}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}评价协议}{8}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}指标与诊断}{8}{subsection.5.4}%
+\contentsline {section}{\numberline {6}结果分析}{9}{section.6}%
+\contentsline {subsection}{\numberline {6.1}随机负采样下的整体表现}{9}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}度数校正与度匹配}{11}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}困难负样本}{12}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}共同邻居分组与 AUC 分解}{13}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}条件结果：OCN 消融与特征融合}{14}{subsection.6.5}%
+\contentsline {section}{\numberline {7}讨论}{16}{section.7}%
+\contentsline {subsection}{\numberline {7.1}协议、结构和表示}{16}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}局限}{16}{subsection.7.2}%
+\contentsline {section}{\numberline {8}结论}{17}{section.8}%

@@ -1,0 +1,357 @@
+% !TEX program = pdflatex
+\documentclass[coursedesign]{ahu_report}
+\setbgopacity{0.4}
+
+\title{社交网络链路预测中的方法比较研究：\\启发式、图嵌入与图神经网络}
+\course{机器学习}
+\academy{大数据与统计学院}
+\major{大数据技术与工程}
+\grade{研一}
+\stuid{W326221110、W326221130}
+\name{高家旋、姚友涛}
+
+\begin{document}
+\makeahutitle
+\tableofcontents
+\newpage
+
+\begin{abstract}
+社交网络里已经出现的好友关系，通常带着可观察的结构痕迹。链路预测根据这些痕迹给节点对打分，把藏起来的真实边排到未连接节点对前面。我们在 Facebook Social Circles 和 LastFM Asia 两张静态图上比较启发式方法、图嵌入和图神经网络。实验只用拓扑结构，五个随机种子按 60\%/20\%/10\%/10\% 划分，并在随机负采样、度数校正、度匹配和两类困难负样本上评价 14 个方法或对照。
+
+Facebook 随机负采样下，Struct-LR 的平均 ROC-AUC 最高，为 0.9922。按共同邻居分组后可以看到，这个高分主要来自不同共同邻居组之间的排序。度匹配后，偏好依附 PA 在两张图上都回到 0.5000。LastFM 上 node2vec 的平均 AUC 为 0.9042，度数校正和度匹配后仍在 0.90 附近；同一设置下，GAE-dot 与 Refined-GAE 适配实现接近随机水平。困难负样本把 Facebook 上各方法的 AUC 压到 0.62 至 0.77。三种子消融里，完整 OCN 的分数接近或低于更简单的变体。
+\end{abstract}
+
+\section{引言}
+
+\subsection{研究背景}
+
+在线社交平台经常要根据已经看到的关系，判断哪些用户之间还可能有尚未记录的连接。链路预测把这件事写成打分问题：给定当前网络，为节点对计算连接分数，让真实存在的边排在无关节点对前面\cite{libennowell2007link}。好友推荐、关系补全和网络分析都会用到这类分数。
+
+社交关系的形成常和三类机制放在一起讨论。三元闭包指出，有共同朋友的两人更容易建立联系；偏好依附指出，连接较多的节点更容易继续获得新连接；同质性则强调属性或群体相近的人更容易相连\cite{mcpherson2001homophily,libennowell2007link,mosleh2025triadic}。落到计算上，它们分别对应共同邻居、节点度数，以及更长路径上的间接联系。后面比较的方法，差别主要在于各自抓住了哪一类证据。
+
+实验使用两张公开社交图。Facebook Social Circles 由多个自我中心网络合并而成，局部聚集很明显\cite{mcauley2012circles}。LastFM Asia 是 LastFM 用户之间的相互关注网络，平均度数更低，局部聚集也更弱\cite{rozemberczki2020feather}。两张图都带节点属性，这次实验没有把属性放进模型。同质性只作为问题背景保留。
+
+\subsection{研究假设与贡献}
+
+现有方法大致分成三类。启发式方法直接从邻接矩阵计算人工设计的分数；图嵌入先把节点变成低维向量，再用两端表示得到连边分数；图神经网络通过消息传递学习与任务有关的节点表示。近年的综述还把节点级表示和成对结构表示分开讨论：单个节点的向量学好了，两个节点之间的关系仍可能没有被充分写出来\cite{sun2026survey}。
+
+社交图局部聚集强，度数差异也大。随机藏边之后，正样本更容易落在高度数、高共同邻居的位置，负样本则常常缺少这些局部联系。只看随机负采样下的总体 AUC，许多方法都会得到很高的分数\cite{li2023heart,aiyappa2025degree}。据此，这次比较检验三条假设：
+
+\begin{enumerate}
+  \item 两张图的平均度和聚类不同，启发式、图嵌入和图神经网络的相对表现会随数据集改变。
+  \item 随机负采样会放大度数和共同邻居差异。改用度数校正、度匹配和困难负样本后，总体分数会回落，方法之间的差距也会改变。
+  \item 显式结构特征已经可用时，节点表示的额外增益取决于数据集和评价协议；更复杂的高阶组件也不一定带来更高分数。
+\end{enumerate}
+
+围绕这三条假设，本文做了三方面工作。第一，在 Facebook Social Circles 和 LastFM Asia 上，用同一套划分比较启发式方法、图嵌入和图神经网络。第二，用度数校正、度匹配、困难负样本和共同邻居分组，检查总体分数来自哪些结构证据。第三，用 Struct-LR 等结构对照，检查 node2vec、GAE，以及按论文改写的 OCN 和 Refined-GAE 是否还提供额外信息。后文把这些改写后的程序称为适配实现。L3-norm 是路径加权对照，和 OCN 分开报告。
+
+\section{相关工作}
+
+链路预测方法大体分成三类。启发式方法直接用邻接关系计算分数；基于学习的方法把节点写成向量，或通过消息传递学习表示；评测研究则讨论负样本怎么抽，以及高分里有多少来自采样本身。表~\ref{tab:lit} 按这三类列出后文用到的代表方法和年份。
+
+\begin{table}[H]
+\centering
+\caption{三类相关方法及代表文献年份。}
+\label{tab:lit}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{9.9cm}}
+\toprule
+类别 & 代表方法与年份 \\
+\midrule
+启发式 & Katz（1953）；CN、PA（2007）；RA（2009）；L3（2019） \\
+基于学习的方法 & 谱嵌入（2007）；node2vec、GAE（2016）；OCN、Refined-GAE（2025） \\
+评测协议 & 难例评测（2023）；度数偏差（2025） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{启发式链路预测}
+
+早期工作已经说明，只靠网络拓扑，识别可能出现的连接也可以明显好于随机猜测\cite{libennowell2007link}。共同邻居（CN）统计两端共享的邻居数量，对应长度为 2 的路径，也是三元闭包最直接的计算形式。偏好依附（PA）只使用两端度数的乘积，对应流行节点更容易相连。资源分配（RA）在共同邻居上按度数倒数加权，压低高度数共同邻居的贡献\cite{zhou2009local}。Katz 指标把不同长度的路径按衰减系数相加，把更远的间接联系也算进去\cite{katz1953status,libennowell2007link}。
+
+共同邻居之外，局部证据还有别的形式。蛋白质相互作用网络上，长度为 3 的路径有时比基于相似性的共同邻居更能指示连接\cite{kovacs2019l3}。高阶共同邻居同时会带来冗余和过度平滑，后续工作因此讨论正交化和归一化\cite{wang2025ocn}。实验里同时保留 L3、L3-norm 和 OCN 适配实现，分别观察路径计数、度数归一化和高阶共同邻居模型各自起了什么作用。
+
+\subsection{基于学习的方法}
+
+浅层图嵌入把邻接矩阵或随机游走统计压缩成节点向量。截断奇异值分解把结构图近似成低秩表示。node2vec 用带偏置的随机游走学习节点向量，参数 \(p\)、\(q\) 控制回到前一节点和走向更远邻居的概率\cite{grover2016node2vec}。这两类方法都能用到单个共同邻居以外的信息，节点向量里却没有把共同邻居直接数出来。
+
+图自编码器先用图卷积编码节点，再用内积解码器重建边\cite{kipf2016gae}。原文表明，即使缺少强外部特征，这种结构在引用网络的链路预测里也能得到有竞争力的结果。后来的研究指出，配置仔细的 GAE 仍然是很强的基线，评价新模型时要把可靠对照一起报出来\cite{ma2025refinedgae}。那项工作里的改进包括正交初始化、线性传播，以及基于 Hadamard 积的多层预测头。节点级方法把两端表示简单组合后打分，成对方法则直接描述目标节点对周围的结构。有些结构不同的节点对，单靠同构节点的表示很难分开，链路预测因此需要成对信息\cite{sun2026survey}。
+
+\subsection{评测协议}
+
+社交网络链路预测有几个和一般图任务不同的地方。好友关系或相互关注会形成局部聚集，节点度数也往往很不均匀；一条边缺失，可能只是尚未被记录。Liben-Nowell 和 Kleinberg 把这类任务写成根据当前拓扑给节点对打分\cite{libennowell2007link}。三元闭包和偏好依附则说明，共同邻居和流行度本身就能提供很强的排序信号\cite{mosleh2025triadic,libennowell2007link}。
+
+常规评测先随机藏起一部分边当作正样本，再从不相连的节点对里抽取负样本。边按边采样，高度数节点更容易进入正样本；均匀负采样得到的负样本，度数分布更接近全体节点。这个度数差会让只看度数的方法也显得有效\cite{aiyappa2025degree}。随机负样本还常常缺少共同邻居，共同邻居类指标因此显得特别强\cite{li2023heart}。前面的三条假设，就是从这些社交图特点和评测现象里来的。后面用度数校正、度匹配和困难负样本，检查总体高分在协议改变后还剩多少。
+
+\section{问题定义}
+
+观察图记为无向无权图 \(G_{\mathrm{obs}}=(V,E_{\mathrm{obs}})\)。链路预测给每个候选节点对 \((u,v)\) 计算分数
+\[
+s(u,v)=f(u,v,G_{\mathrm{obs}}),
+\]
+分数越高，这个节点对越可能对应一条真实边。评价时，正样本是从完整已知边里藏起来、并且不进入结构图的边；负样本是完整已知边补集里的未连接节点对。模型要把正样本排在负样本前面。
+
+这次比较的是社交图上的缺失边。Facebook Social Circles 由多个自我中心网络合并而成，局部聚集明显；LastFM Asia 是相互关注网络，平均度数更低，划分后结构图里会出现较多孤立点。两张图都带节点属性，这次只用拓扑，比较的是共同邻居、度数和路径这些结构证据。数据没有进入本协议的时间顺序，评价对象是随机藏边之后的排序。
+
+完整边集只用来生成标签和排除已知正边。启发式分数、奇异值分解、随机游走、图神经网络编码和 OCN 特征都只在结构图上计算。待预测边如果留在结构图里，分数会直接看到答案，比较的就不再是根据已观察关系做判断。
+
+一次实验里，唯一无向边分成四部分：60\% 构成结构图，20\% 作为监督训练正边，10\% 作为验证正边，10\% 作为测试正边。这三部分正边都不出现在结构图中。监督方法需要单独的训练边来拟合分类头，也需要验证边来选择停止位置和超参数，测试边则留到最后评价。主比较的训练负样本来自随机负采样。测试阶段分别构造随机负样本、度数校正负样本、度匹配负样本和困难负样本。启发式方法直接给测试节点对打分；需要监督的分类头只使用训练标签。
+
+\section{方法}
+
+比较对象一共 14 个方法或变体。前面一组不训练节点表示，后面几组先得到节点向量或高阶结构表示再打分。同一评价协议下，所有方法共用同一张结构图和同一批测试节点对。
+
+\subsection{启发式方法}
+
+记结构图邻接矩阵为 \(A\)，节点 \(u\) 的度数为 \(d_u\)，并记
+\[
+D=\mathrm{diag}(d_1,\ldots,d_n).
+\]
+六个启发式分数为
+\begin{align}
+s_{\mathrm{PA}}(u,v) &= d_u d_v, \\
+s_{\mathrm{CN}}(u,v) &= (A^2)_{uv}, \\
+s_{\mathrm{RA}}(u,v) &= (A D^{-1} A)_{uv}, \\
+s_{\mathrm{L3}}(u,v) &= (A^3)_{uv}, \\
+s_{\mathrm{L3\text{-}norm}}(u,v) &= (A D^{-1/2} A D^{-1/2} A)_{uv}, \\
+s_{\mathrm{Katz}}(u,v) &= \sum_{k=2}^{4}\beta^k (A^k)_{uv}.
+\end{align}
+其中 \(\beta=0.8/\max(1,\max_i d_i)\)。PA 只描述流行度；CN 计数共同邻居；RA 惩罚高度数共同邻居，孤立点的逆度数记为 0。L3 计数长度为 3 的 walk，其中包含回走。L3-norm 在三阶 walk 上按中间节点度数做对称归一化，用来抑制高度连通中间节点的贡献。Katz 只保留 2 至 4 阶项。实现时只在候选节点对上计算稀疏行内积，不显式形成稠密的 \(A^3\) 或 \(A^4\)。
+
+\subsection{浅层表示与 node2vec}
+
+SVD-LR 对结构图做随机奇异值分解 \(A\approx U\Sigma V^{\top}\)，节点表示为 \(Z=U\Sigma^{1/2}\)，维度取 48。节点对特征为两端向量的 Hadamard 积 \(z_u\odot z_v\)，再经标准化和逻辑回归得到分数。
+
+node2vec 在结构图上做二阶随机游走。回到前一节点的概率由 \(1/p\) 控制，走向前一节点之邻居的概率为 1，走向其他节点的概率由 \(1/q\) 控制\cite{grover2016node2vec}。游走长度为 80，每个节点 10 条游走，窗口为 10，Skip-gram 训练 5 轮，负采样数为 5。超参在维度与 \((p,q)\) 的预设网格里，按验证集随机负采样 AUC 选择。两张图的五个种子最后都选中 128 维，且 \(p=q=1\)。边特征同样取 Hadamard 积，再训练逻辑回归。实现按 node2vec 的转移规则编写。
+
+\subsection{图自编码器及其适配对照}
+
+GAE 使用两层图卷积。输入是可训练的节点编号嵌入，不使用用户属性。传播矩阵为加自环后的对称归一化邻接矩阵。第一层后接 ReLU 和概率为 0.15 的 dropout，第二层输出 48 维节点表示 \(z_u\)。解码分数为内积 \(z_u^{\top}z_v\)，训练目标为二元交叉熵。优化器为 Adam，学习率 0.01，权重衰减 \(10^{-5}\)，最多训练 80 轮；验证集 AUC 连续 12 轮无提升则停止，并保留验证 AUC 最高的表示。
+
+在冻结的最佳表示上设置三种读出。GAE-dot 直接使用内积分数。GAE-LR 用两端表示的 Hadamard 积训练逻辑回归。GAE+Struct 在同一 Hadamard 特征后拼接
+\[
+\log\bigl(1+\mathrm{CN}\bigr),\quad
+\log\bigl(1+\mathrm{RA}\bigr),\quad
+\log\bigl(1+\mathrm{L3\text{-}norm}\bigr),
+\]
+再训练逻辑回归。三种读出共用同一次编码。
+
+Refined-GAE 适配实现采用正交初始化的节点嵌入、线性图卷积传播、系数 0.1 的残差，以及 4 层 Hadamard MLP 预测头\cite{ma2025refinedgae}。隐藏维度在 128 和 256 中按验证集随机负采样 AUC 选择。实现保留了论文中的主要结构选择。它的预测头是多层网络，后面把它的分数和内积分开看。
+
+\subsection{OCN 适配实现}
+
+OCN 把多阶共同邻居收成特征向量，再做归一化和正交化，用来减轻高阶计数之间的冗余\cite{wang2025ocn}。我们实现了一阶重叠，以及由邻接矩阵及其平方得到的二阶重叠，并按列归一化和运行内积做正交化。隐藏维度在 64 和 128 中按验证集选择。主结果使用事先固定的测试上下文 Context B，也就是五种测试协议候选的去重并集。验证阶段用的是验证集候选并集，两边的组成不同。这里报告的是按论文改写的适配实现。后文消融里的 OCN-Base 是项目对照，只使用未正交、也未按该流程归一化的重叠特征。
+
+\subsection{结构特征对照}
+
+Struct-LR 只使用 \(\log(1+\mathrm{CN})\)、\(\log(1+\mathrm{RA})\) 和 \(\log(1+\mathrm{L3\text{-}norm})\) 训练逻辑回归，不使用节点嵌入。它作为显式成对结构的对照，用来看这三项已经够强时，节点表示还能再提供多少信息。主比较里的逻辑回归头都先做标准化，正则系数 \(C=1\)。后文三种子融合实验另外在验证集上选择 \(C\)，和主表里的 GAE+Struct 分开记录。
+
+\section{实验设计}
+
+\subsection{数据集}
+
+Facebook Social Circles 有 4039 个节点、88234 条边，平均度为 43.69，平均聚类系数为 0.6055，边密度为 1.08\%\cite{mcauley2012circles}。LastFM Asia 有 7624 个节点、27806 条边，平均度为 7.29，平均聚类系数为 0.2194，边密度为 0.096\%\cite{rozemberczki2020feather}。完整图都没有孤立点。划分后，Facebook 结构图含 52940 条边，每个种子约有 34 至 56 个孤立点；LastFM 结构图含 16683 条边，每个种子约有 933 至 980 个孤立点。这些节点仍保留在图中，结构分数按实际邻接计算。Facebook 每次测试含 8824 条正边，LastFM 每次测试含 2781 条正边。
+
+\subsection{划分、训练与重复}
+
+每个随机种子独立打乱全部无向边，并按 60\%/20\%/10\%/10\% 划分。五个种子为 42、66、328、123 和 2026。五个划分来自同一张原始网络，用来观察划分波动。表中的标准差是这五次结果的样本标准差。需要选参的模型以验证集随机负采样 AUC 为选择指标。主训练负样本与随机负采样测试协议一致。
+
+\subsection{评价协议}
+
+随机负采样从完整已知边的补集中抽取负样本，正负比例为 1:1，并排除自环。后文把这一协议记为 Standard。
+
+度数校正按结构图度数抽取负样本端点，
+\[
+P(v)=\frac{d_{\mathrm{train}}(v)}{\sum_i d_{\mathrm{train}}(i)}.
+\]
+孤立点的抽样概率为 0。该协议记为 DC。它改变了负样本的度数分布，同时使负样本端点不再覆盖孤立点。
+
+度匹配为每条测试正边构造一条负边，使负边两端的无序度数对尽量接近正边。度数 0 单独成桶。五个种子上覆盖率都是 1.000，没有回退到均匀随机抽样。Facebook 的精确度数匹配比例平均为 99.38\%，LastFM 为 99.85\%。该协议记为 DM。DM 之后，正负样本的度数乘积几乎一致，PA 的判别力可以直接用来检查匹配是否生效。
+
+困难负样本固定测试正边的一个锚点，再按共同邻居或最短路径分组选择负目标，并尽可能匹配另一端的度数。每个正样本的目标负例数为 10。全局评价保留全部测试正边，负样本去重后进入候选集，因此困难协议的正负比例不再是 1:1。Facebook 上，Hard-CN 至少配到 1 条负例的正边平均占 77.69\%，配满 10 条的正边平均占 34.29\%；正例平均共同邻居约为 19.77，匹配负例约为 10.86。匹配后，正负样本的共同邻居仍有差距。正文把这一协议称为共同邻居感知的困难负采样。LastFM 上，Hard-CN 与 Hard-Path 至少配到 1 条负例的覆盖率约为 96\% 至 97\%。未匹配成功的正边仍留在全局评价中。
+
+\subsection{指标与诊断}
+
+主指标是 ROC-AUC 和平均精度 AP。AUC 表示随机正样本得分高于随机负样本的概率。AP 依赖当前候选集的正负比例。Standard、DC 和 DM 都是 1:1，可以同时报告 AP；困难协议的负样本更多，AP 只在同一协议内解释。
+
+共同邻居分组在各协议的测试候选上进行。每个候选节点对按自身 CN 值归入 CN=0、CN=1--2 或 CN\(\ge 3\)。组内正负样本都不少于 10 时才计算 AUC，否则记为 NA。各组正例比例不同，AP 不用于跨组比较。AUC 还可以按共同邻居组分解为组内比较和跨组比较两部分。跨组权重由正负样本在各组中的比例共同决定，它描述的是排序来自哪里。
+
+\section{结果分析}
+
+\subsection{随机负采样下的整体表现}
+
+表~\ref{tab:facebook} 和表~\ref{tab:lastfm} 给出五次实验的平均 AUC。Facebook 的 Standard 设置下，多数结构方法都超过 0.98。Struct-LR 为 0.9922，GAE+Struct 为 0.9912，OCN 为 0.9900，L3-norm 为 0.9898。单独使用 GAE 时，GAE-dot 和 GAE-LR 分别为 0.9515 和 0.9562。PA 为 0.8305，高于随机水平，但低于其余方法。Standard 下的 AP 排序与 AUC 基本一致，Struct-LR 的 AP 为 0.9916。
+
+LastFM 的 Standard 分数整体低于 Facebook，方法排序也换了。node2vec 的 AUC 为 0.9042，Katz 为 0.8850，GAE+Struct 为 0.8726，SVD-LR 为 0.8615，OCN 为 0.8600，Struct-LR 为 0.8591。五个划分上，node2vec 的 Standard AUC 都高于 Struct-LR，配对差均值为 0.0451。AP 的第一名与 AUC 不同：GAE+Struct 的 AP 为 0.9104，node2vec 为 0.9100。CN 和 RA 在 LastFM 上只有约 0.769。这张图更稀疏，局部共同邻居单独使用时，效果弱于 Facebook。
+
+\begin{table}[H]
+\centering
+\caption{Facebook 上五种评价协议的平均 ROC-AUC。五个随机种子；OCN、node2vec 和 Refined-GAE 为适配实现。}
+\label{tab:facebook}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+方法 & Standard & DC & DM & Hard-CN & Hard-Path \\
+\midrule
+PA & 0.8305 & 0.5378 & 0.5000 & 0.6598 & 0.5776 \\
+CN & 0.9820 & 0.9645 & 0.9514 & 0.6986 & 0.8057 \\
+RA & 0.9843 & 0.9744 & 0.9643 & 0.7652 & 0.8602 \\
+L3 & 0.9821 & 0.9461 & 0.9285 & 0.6651 & 0.7178 \\
+L3-norm & 0.9898 & 0.9669 & 0.9517 & 0.6970 & 0.7853 \\
+Katz & 0.9894 & 0.9690 & 0.9554 & 0.6959 & 0.7972 \\
+SVD-LR & 0.9808 & 0.9679 & 0.9586 & 0.7164 & 0.8284 \\
+node2vec & 0.9834 & 0.9755 & 0.9668 & 0.6222 & 0.7821 \\
+GAE-dot & 0.9515 & 0.9065 & 0.8884 & 0.6683 & 0.6765 \\
+GAE-LR & 0.9562 & 0.9183 & 0.8975 & 0.6748 & 0.6931 \\
+GAE+Struct & 0.9912 & 0.9783 & 0.9668 & 0.7434 & 0.8411 \\
+Refined-GAE & 0.9845 & 0.9725 & 0.9607 & 0.7019 & 0.7949 \\
+OCN & 0.9900 & 0.9829 & 0.9742 & 0.7358 & 0.8620 \\
+Struct-LR & 0.9922 & 0.9766 & 0.9641 & 0.7399 & 0.8339 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{LastFM Asia 上五种评价协议的平均 ROC-AUC。五个随机种子；OCN、node2vec 和 Refined-GAE 为适配实现。}
+\label{tab:lastfm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+方法 & Standard & DC & DM & Hard-CN & Hard-Path \\
+\midrule
+PA & 0.7905 & 0.4407 & 0.5000 & 0.5512 & 0.5363 \\
+CN & 0.7690 & 0.7551 & 0.7573 & 0.5864 & 0.5750 \\
+RA & 0.7692 & 0.7575 & 0.7592 & 0.6036 & 0.5909 \\
+L3 & 0.8466 & 0.8060 & 0.8117 & 0.6511 & 0.5839 \\
+L3-norm & 0.8478 & 0.8123 & 0.8171 & 0.6654 & 0.6064 \\
+Katz & 0.8850 & 0.8251 & 0.8335 & 0.6461 & 0.5900 \\
+SVD-LR & 0.8615 & 0.7986 & 0.8104 & 0.6458 & 0.5904 \\
+node2vec & 0.9042 & 0.9047 & 0.9032 & 0.6991 & 0.6308 \\
+GAE-dot & 0.7607 & 0.5016 & 0.5260 & 0.5486 & 0.5281 \\
+GAE-LR & 0.7645 & 0.5092 & 0.5296 & 0.5525 & 0.5320 \\
+GAE+Struct & 0.8726 & 0.7593 & 0.7668 & 0.6448 & 0.6062 \\
+Refined-GAE & 0.8153 & 0.4700 & 0.4973 & 0.5564 & 0.5409 \\
+OCN & 0.8600 & 0.8255 & 0.8298 & 0.6645 & 0.6329 \\
+Struct-LR & 0.8591 & 0.8260 & 0.8307 & 0.6633 & 0.6096 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{度数校正与度匹配}
+
+图~\ref{fig:degree} 比较 Standard、DC 和 DM。Facebook 上，多数强方法从 Standard 到 DM 下降约 0.02 至 0.03。DM 之后，OCN 为 0.9742，GAE+Struct 与 node2vec 都为 0.9668，Struct-LR 为 0.9641。Standard 下排在最前的 Struct-LR，在度匹配后落到后面。PA 从 0.8305 降到 DC 的 0.5378，再降到 DM 的 0.5000。
+
+LastFM 上，node2vec 在三种协议下的 AUC 分别为 0.9042、0.9047 和 0.9032，度数分布改变后几乎保持原水平。Katz、OCN 和 Struct-LR 在 DC、DM 下仍高于 0.82。GAE-dot 从 0.7607 降到 DC 的 0.5016 和 DM 的 0.5260；Refined-GAE 适配实现从 0.8153 降到 0.4700 和 0.4973。DM 已经让负样本的孤立端点比例与正边一致，该模型仍然接近随机，孤立点支持集的差异解释不了全部下降。DC 负样本上，Refined-GAE 适配实现的分数与度数乘积的 Spearman 相关系数五次平均为 0.9619，分数与流行度高度同向。PA 在 LastFM 的 DC 上为 0.4407，低于随机水平，与 DC 抽不到孤立端点这一点一致；DM 后 PA 回到 0.5000。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{pic/negative_sampling_comparison.png}
+\caption{Standard、DC 和 DM 下代表性方法的平均 ROC-AUC。误差棒为五个种子的样本标准差。}
+\label{fig:degree}
+\end{figure}
+
+PA 在随机负采样下的高分，主要来自正负样本的度数差。度匹配去掉这一捷径后，其余方法仍能区分正负样本。第一名会随数据和协议改变。在 Facebook 上，显式结构和高阶共同邻居在度匹配后仍然靠前。LastFM 上，node2vec 在三种负采样下都保持优势。
+
+\subsection{困难负样本}
+
+图~\ref{fig:hard} 显示，困难负样本会明显拉低 Standard 下的高分。Facebook Hard-CN 上，RA 为 0.7652，GAE+Struct 为 0.7434，Struct-LR 为 0.7399，OCN 为 0.7358，CN 为 0.6986，node2vec 为 0.6222。Standard 下接近 0.99 的方法，这时落到 0.62 至 0.77。Hard-Path 上分数高于 Hard-CN，OCN 为 0.8620，RA 为 0.8602，仍然低于各自的 Standard 结果。
+
+把 Standard 评价限制到 Hard-CN 成功匹配的正边后，Facebook 上 Struct-LR 仍为 0.9907。同一批正边上的 Hard-CN AUC 为 0.6867。未匹配正边拿掉之后，Standard 分数仍然很高；换成困难负样本后，分数才明显下降。按查询计算的局部配对准确率也是同一方向：Facebook Hard-CN 上 Struct-LR 为 0.7066，RA 为 0.6678，OCN 为 0.6469，node2vec 为 0.5833。全局 AUC 看全部候选的排序，局部配对准确率看每个正样本和它匹配到的负样本，两边都显示共同邻居被匹配之后任务变难。
+
+LastFM Hard-CN 上，node2vec 为 0.6991，仍高于 L3-norm 的 0.6654、OCN 的 0.6645 和 Struct-LR 的 0.6633。Refined-GAE 适配实现为 0.5564，没有回到可用水平。LastFM 的困难候选同样拉开了方法差距，领先的方法与 Facebook 不同。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{pic/hard_negative_comparison.png}
+\caption{Standard、Hard-CN 和 Hard-Path 下代表性方法的平均 ROC-AUC。困难协议保留全部测试正边，负样本去重后参与全局评价。}
+\label{fig:hard}
+\end{figure}
+
+\subsection{共同邻居分组与 AUC 分解}
+
+表~\ref{tab:cn} 按共同邻居数组内比较。Facebook 的 Standard 测试集中，CN\(\ge 3\) 的正样本平均约 7888 条，负样本平均约 135 条；CN=0 的正样本平均约 202 条，负样本平均约 8115 条。CN=0 时，CN 和 RA 对组内候选给出相同分数，AUC 为 0.5000。同一组中，node2vec 为 0.9271，Refined-GAE 适配实现为 0.9155，L3-norm 为 0.8964，Struct-LR 为 0.8960。CN=1--2 时，OCN 为 0.8892，RA 为 0.8849，Struct-LR 为 0.8797。CN\(\ge 3\) 时，RA 为 0.8748，GAE+Struct 为 0.8534；node2vec 为 0.6540，低于它的总体 AUC。下面的组内 AUC 只在同一组里比较。
+
+LastFM 的 CN=0 组中，正负样本都比较充足。node2vec 为 0.8166，高于 Refined-GAE 适配实现的 0.7170、OCN 的 0.7105 和 Struct-LR 的 0.6971。CN=1--2 组平均只有约 16.6 条负样本，刚超过最小样本阈值，组内 AUC 的波动需要谨慎看待；该组 Struct-LR 为 0.7478，node2vec 为 0.5987。CN\(\ge 3\) 的负样本不足 10 条，记为 NA。
+
+\begin{table}[H]
+\centering
+\caption{Standard 协议下按共同邻居分组的平均条件 ROC-AUC。LastFM 的 CN\(\ge 3\) 组因负样本不足记为 NA。}
+\label{tab:cn}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+方法 & \multicolumn{3}{c}{Facebook} & \multicolumn{3}{c}{LastFM} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & CN=0 & CN=1--2 & CN\(\ge 3\) & CN=0 & CN=1--2 & CN\(\ge 3\) \\
+\midrule
+CN & 0.5000 & 0.7037 & 0.7958 & 0.5000 & 0.6268 & NA \\
+RA & 0.5000 & 0.8849 & 0.8748 & 0.5000 & 0.7241 & NA \\
+L3-norm & 0.8964 & 0.7730 & 0.7623 & 0.7008 & 0.6979 & NA \\
+node2vec & 0.9271 & 0.8469 & 0.6540 & 0.8166 & 0.5987 & NA \\
+GAE+Struct & 0.8566 & 0.8680 & 0.8534 & 0.7277 & 0.7370 & NA \\
+Refined-GAE & 0.9155 & 0.8085 & 0.7548 & 0.7170 & 0.5794 & NA \\
+OCN & 0.8939 & 0.8892 & 0.8209 & 0.7105 & 0.7043 & NA \\
+Struct-LR & 0.8960 & 0.8797 & 0.8454 & 0.6971 & 0.7478 & NA \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+图~\ref{fig:decomp} 把 Standard AUC 拆成组内贡献和跨组贡献。Facebook 上，同组比较权重大约只有 0.040，跨组权重大约 0.960。CN 的组内超额约为 0.005，跨组超额约为 0.477。Facebook 随机负采样下接近 0.98 的 AUC，主要来自把高共同邻居的正样本排在低共同邻居的负样本前面。Hard-CN 把 Facebook 的同组权重提高到约 0.659，总体分数跟着下降。LastFM 的同组权重大约 0.457，跨组权重大约 0.543。node2vec 的组内超额约为 0.144，高于 CN 的组内超额。LastFM 上 node2vec 的优势也出现在共同邻居较少的组内。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{pic/auc_within_between_contribution.png}
+\caption{Standard 协议下，代表性方法 AUC 的组内超额与跨组超额。分解按共同邻居组计算。}
+\label{fig:decomp}
+\end{figure}
+
+\subsection{条件结果：OCN 消融与特征融合}
+
+OCN 消融和特征融合都只有原来的三个种子，融合实验也没有逐候选预测文件。这两部分用来检查主结果之外的现象，数字不进入前面的五种子主表。
+
+图~\ref{fig:ocn} 给出固定隐藏维度后的 2\(\times\)2 消融。Facebook Standard 上，Base、Orth、normalizedCN 和 Full 的平均 AUC 分别为 0.9899、0.9901、0.9893 和 0.9899，四个变体几乎重合。LastFM Standard 上，Full 为 0.8593，低于 Base 的 0.8788 和 Orth 的 0.8794，也低于 normalizedCN 的 0.8657。完整组合在这组三种子实验中没有稳定超过更简单的变体。Facebook Hard-CN 上，normalizedCN 为 0.7424，Full 为 0.7341，Base 为 0.6557，归一化的作用比正交化更明显。这些差值只描述当前隐藏维度和当前消融设置。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{pic/ocn_factorial_ablation.png}
+\caption{三种子 Standard 协议下的 OCN 消融。OCN-Base 是项目对照，完整 OCN 为适配实现。}
+\label{fig:ocn}
+\end{figure}
+
+图~\ref{fig:fusion} 报告冻结节点表示与结构特征拼接后，相对只使用结构特征的 AUC 增量。Facebook Standard 上，node2vec 表示带来的增量约为 0.0026，GAE 和 Refined-GAE 表示的增量为负。LastFM Standard 上，node2vec 表示的增量约为 0.0574；DC 和 DM 下这一增量仍约为 0.07。同一设置下，GAE 与 Refined-GAE 表示在 LastFM 的 DC、DM 上与结构特征融合后，低于单独的结构对照。节点表示有没有额外增益，要看数据集、评价协议和所用表示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{pic/embedding_incremental_gain.png}
+\caption{三种子融合实验中，节点表示相对结构特征的 AUC 增量。增量来自统一逻辑回归头，不与五种子主表混排。}
+\label{fig:fusion}
+\end{figure}
+
+训练负采样的控制实验同样只有三个种子。LastFM 上，若训练和测试都使用 Standard 以外的度数协议，GAE-dot 的 DC 与 DM 测试 AUC 可以回到约 0.75。只改训练负样本，就能改变 GAE-dot 在困难测试协议上的表现。Refined-GAE 适配实现没有出现同样幅度的恢复。主比较仍然统一使用 Standard 训练负样本。这一控制结果说明训练负采样会影响部分模型，Refined-GAE 适配实现下降的全部原因还没有单独确定。
+
+\section{讨论}
+
+\subsection{协议、结构和表示}
+
+随机负采样会同时放大局部聚集和度数差异。Facebook 上，正样本大量拥有共同邻居，负样本大量没有共同邻居，共同邻居方法因此在整体指标上很强。AUC 分解进一步表明，这种高分主要来自跨组排序。正样本又更容易连到高度数节点，只看流行度的 PA 也能超过随机水平。DM 之后 PA 回到 0.5000，总体分数需要放回采样协议里解释。困难负样本则表明，共同邻居不再轻易分开正负样本时，方法之间仍有差别，绝对分数会明显下降。
+
+同一方法在两张图上的排名会换。Facebook 结构图平均度更高、聚类更强，显式结构特征和 OCN 在多种协议下都保持较高 AUC。LastFM 更稀疏，结构图中还有大量孤立点，node2vec 在 Standard、DC、DM 和 Hard-CN 上都保持相对优势，并且在 CN=0 组内仍然突出。Facebook 上结构对照的优势，对应的是这张图上的排序。
+
+节点向量和成对结构各自提供一类信息。Facebook 上，Struct-LR 在随机负采样下高于单独的 GAE 读出，也略高于 OCN。加入结构特征后，GAE+Struct 明显回升。LastFM 上，node2vec 超过结构对照；GAE-dot 与 Refined-GAE 适配实现在度数校正和度匹配下接近随机。学好单个节点的向量，和表达一条边两端之间的关系，是两个相关的目标\cite{sun2026survey}。复杂组件也需要单独检查。三种子消融中，完整 OCN 的分数接近或低于 Base 与 Orth。若后续改进模型，强启发式、结构特征对照和更难的评价协议都需要一起报告\cite{ma2025refinedgae}。
+
+\subsection{局限}
+
+实验只有两张静态社交图。引文网络、生物网络和其他社交平台需要另外检查。任务是随机隐藏边后的缺失边识别，数据没有用于本协议的时间顺序。五个划分来自同一网络，样本标准差描述的是划分波动。DC 改变了度数分布，同时排除了孤立端点。Facebook 的 Hard-CN 覆盖不完整，正负样本的共同邻居仍有差距。
+
+OCN 分数依赖候选上下文。原来三个种子上，Facebook 的 Context A 与 Context B 虽然 Standard AUC 相差不到 0.001，同一候选的最大绝对分数差仍有 7.08 至 9.49，Top-100 重合只有 0.12 至 0.22。OCN、Refined-GAE 和 node2vec 都是适配实现，结果对应这次改写后的程序。LastFM 上 Refined-GAE 适配实现的下降已经观察到，剩余原因仍未确定。三种子消融、融合和训练控制缺少与主实验相同的逐候选核验强度。共同邻居分组是条件相关分析，用来描述排序和结构的对应关系。
+
+\section{结论}
+
+我们在 Facebook Social Circles 和 LastFM Asia 上比较了启发式方法、图嵌入和图神经网络，并用度数校正、度匹配、困难负样本和共同邻居分组检查总体分数背后的评价条件。Facebook 随机负采样下，Struct-LR 取得最高平均 AUC 0.9922，这个高分主要来自不同共同邻居组之间的排序。度匹配后，两张图上的 PA 都回到 0.5000。LastFM 上，node2vec 的 Standard AUC 为 0.9042，DC 和 DM 下仍保持在 0.90 附近；GAE-dot 与 Refined-GAE 适配实现则降到接近随机。困难负样本使 Facebook 上各方法的 AUC 落到 0.62 至 0.77。三种子实验中，完整 OCN 没有稳定超过更简单的变体，节点表示的融合增益也随数据集和协议变化。
+
+后续可以在更多图上重复同一套检查，并核对适配模型与原文程序的差异。
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}
